@@ -6,7 +6,8 @@
         <h2 class="df-h2">{{ section.settings.heading }}</h2>
       </div>
       <div class="df-tabs" role="tablist" aria-label="Filter collection">
-        <button type="button" class="df-tab is-active" data-tab-filter="all">Featured</button>
+        <button type="button" class="df-tab is-active" data-tab-filter="all">All (7)</button>
+        <button type="button" class="df-tab" data-tab-filter="featured">Featured</button>
         <button type="button" class="df-tab" data-tab-filter="best-sellers">Best Sellers</button>
         <button type="button" class="df-tab" data-tab-filter="new-arrivals">New Arrivals</button>
       </div>
@@ -26,19 +27,19 @@
     </div>
 
     <div id="df-curated-grid" class="df-product-grid">
-      {%- assign col = collections[section.settings.collection] -%}
+      {%- assign col = collections[section.settings.collection] | default: collections.all -%}
       {%- if col != blank and col.products.size > 0 -%}
         {% for prod in col.products limit: section.settings.products_limit %}
           {% render 'product-card', product: prod, badge: 'CURATED' %}
         {% endfor %}
       {%- else -%}
-        {% render 'product-card', demo_title: 'Deep Tissue Percussion Massage Gun', demo_cat_label: 'MASSAGE GUNS', demo_cat_id: 'massage-guns', demo_tags: 'featured best-sellers', demo_price: '$79.00', demo_compare: '$129.00', demo_rating: '4.9 (284)', demo_badge: 'LIMITED RUN', demo_img: 'product-massage-gun.jpg' %}
-        {% render 'product-card', demo_title: 'Shiatsu Heated Neck & Shoulder Massager', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'featured best-sellers', demo_price: '$64.00', demo_compare: '$98.00', demo_rating: '4.9 (312)', demo_badge: 'BEST SELLER', demo_img: 'product-neck-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Warm Compress Eye & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured new-arrivals', demo_price: '$58.00', demo_compare: '$89.00', demo_rating: '4.8 (196)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-eye-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Heated Air-Compression Foot & Calf Massager', demo_cat_label: 'FOOT & LEG', demo_cat_id: 'foot-leg', demo_tags: 'featured best-sellers', demo_price: '$94.00', demo_compare: '$145.00', demo_rating: '4.9 (174)', demo_badge: 'LIMITED RUN', demo_img: 'product-foot-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Orthopedic Cervical Contour Pillow & Wrap', demo_cat_label: 'SLEEP & SUPPORT', demo_cat_id: 'sleep-pillows', demo_tags: 'featured new-arrivals', demo_price: '$69.00', demo_compare: '$104.00', demo_rating: '4.9 (228)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-ergonomic-pillow.jpg' %}
-        {% render 'product-card', demo_title: 'Cordless 4-Head Scalp & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured best-sellers new-arrivals', demo_price: '$42.00', demo_compare: '$62.00', demo_rating: '4.8 (163)', demo_badge: 'BEST SELLER', demo_svg: 'scalp' %}
-        {% render 'product-card', demo_title: 'Heated Graphene Lumbar & Back Relief Belt', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'best-sellers new-arrivals', demo_price: '$54.00', demo_compare: '$79.00', demo_rating: '4.8 (141)', demo_badge: 'NEW ARRIVAL', demo_svg: 'lumbar' %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_tags: 'featured best-sellers', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'featured best-sellers', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured new-arrivals', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_tags: 'featured best-sellers', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_tags: 'featured new-arrivals', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', df_id: 'df-scalp-06', df_title: 'Cordless 4-Head Scalp & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured best-sellers new-arrivals', df_price: '$42.00', df_compare: '$62.00', df_rating: '4.8 (163)', df_badge: 'BEST SELLER', df_svg: 'scalp' %}
+        {% render 'product-card', df_id: 'df-lumbar-07', df_title: 'Heated Graphene Lumbar & Back Relief Belt', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'best-sellers new-arrivals', df_price: '$54.00', df_compare: '$79.00', df_rating: '4.8 (141)', df_badge: 'NEW ARRIVAL', df_svg: 'lumbar' %}
       {%- endif -%}
     </div>
   </div>

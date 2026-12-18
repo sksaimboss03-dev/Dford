@@ -14,16 +14,16 @@
     </div>
 
     <div class="df-product-grid">
-      {%- assign col = collections[section.settings.collection] -%}
+      {%- assign col = collections[section.settings.collection] | default: collections.all -%}
       {%- if col != blank and col.products.size > 0 -%}
         {% for prod in col.products limit: section.settings.products_limit %}
           {% render 'product-card', product: prod, badge: 'LIMITED RUN' %}
         {% endfor %}
       {%- else -%}
-        {% render 'product-card', demo_title: 'Deep Tissue Percussion Massage Gun', demo_cat_label: 'MASSAGE GUNS', demo_cat_id: 'massage-guns', demo_price: '$79.00', demo_compare: '$129.00', demo_rating: '4.9 (284)', demo_badge: 'LIMITED RUN', demo_img: 'product-massage-gun.jpg' %}
-        {% render 'product-card', demo_title: 'Shiatsu Heated Neck & Shoulder Massager', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_price: '$64.00', demo_compare: '$98.00', demo_rating: '4.9 (312)', demo_badge: 'LIMITED RUN', demo_img: 'product-neck-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Warm Compress Eye & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_price: '$58.00', demo_compare: '$89.00', demo_rating: '4.8 (196)', demo_badge: 'LIMITED RUN', demo_img: 'product-eye-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Heated Air-Compression Foot & Calf Massager', demo_cat_label: 'FOOT & LEG', demo_cat_id: 'foot-leg', demo_price: '$94.00', demo_compare: '$145.00', demo_rating: '4.9 (174)', demo_badge: 'LIMITED RUN', demo_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'LIMITED RUN', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'LIMITED RUN', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
       {%- endif -%}
     </div>
   </div>

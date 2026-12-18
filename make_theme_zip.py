@@ -265,14 +265,26 @@ def build_theme_files() -> dict[str, str]:
       couponPercent: {{ settings.coupon_percent | default: 20 | json }},
       freeShippingThreshold: {{ settings.free_shipping_threshold | default: 100 | json }},
       moneyFormat: {{ shop.money_format | json }},
+      rootUrl: {{ routes.root_url | json }},
       cartUrl: {{ routes.cart_url | json }},
       cartAddUrl: {{ routes.cart_add_url | json }},
-      cartChangeUrl: {{ routes.cart_change_url | json }}
+      cartChangeUrl: {{ routes.cart_change_url | json }},
+      hasShopifyCart: {% if cart.item_count > 0 or collections.all.products.size > 0 %}true{% else %}false{% endif %},
+      assets: {
+        'dford-logo.png': {{ 'dford-logo.png' | asset_url | json }},
+        'hero-comfort-recovery.jpg': {{ 'hero-comfort-recovery.jpg' | asset_url | json }},
+        'product-massage-gun.jpg': {{ 'product-massage-gun.jpg' | asset_url | json }},
+        'product-neck-massager.jpg': {{ 'product-neck-massager.jpg' | asset_url | json }},
+        'product-eye-massager.jpg': {{ 'product-eye-massager.jpg' | asset_url | json }},
+        'product-foot-massager.jpg': {{ 'product-foot-massager.jpg' | asset_url | json }},
+        'product-ergonomic-pillow.jpg': {{ 'product-ergonomic-pillow.jpg' | asset_url | json }}
+      }
     };
   </script>
 </head>
 {%- assign is_policy_page = false -%}
-{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+{%- assign df_path = request.path | downcase -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' or df_path contains 'shipping-delivery' or df_path contains 'returns-exchanges' or df_path contains 'faq' -%}
   {%- assign is_policy_page = true -%}
 {%- endif -%}
 <body class="df-body{% if is_policy_page %} df-policy-theme{% endif %}">
@@ -289,6 +301,7 @@ def build_theme_files() -> dict[str, str]:
 
   {% render 'side-menu-drawer' %}
   {% render 'cart-drawer' %}
+  {% render 'store-modals' %}
 
   <div id="df-toast" class="df-toast" role="status" aria-live="polite" hidden>
     <span class="df-toast-dot">&#10003;</span>
@@ -375,40 +388,68 @@ def build_theme_files() -> dict[str, str]:
     </div>
   </article>
 {%- else -%}
-  <article class="df-card" data-category="{{ demo_cat_id | default: 'all' }}" data-collection-tags="{{ demo_tags | default: 'featured' }}">
-    <div class="df-card-media">
-      <span class="df-card-badge">{{ demo_badge | default: 'LIMITED RUN' }}</span>
-      {% if demo_svg == 'scalp' %}
-        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ demo_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><circle cx="120" cy="86" r="46" fill="#0B3D2E"/><circle cx="102" cy="116" r="10" fill="#8BC39E"/><circle cx="138" cy="116" r="10" fill="#8BC39E"/><rect x="92" y="138" width="56" height="10" rx="5" fill="#145A32"/></svg>
-      {% elsif demo_svg == 'lumbar' %}
-        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ demo_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><rect x="34" y="64" width="172" height="52" rx="22" fill="#0B3D2E"/><rect x="86" y="72" width="68" height="36" rx="14" fill="#239B56"/><circle cx="120" cy="90" r="9" fill="#F1EFE9"/></svg>
+  <article class="df-card" data-category="{{ df_cat_id | default: 'all' }}" data-collection-tags="{{ df_tags | default: 'featured' }}" data-df-id="{{ df_id }}">
+    <button type="button" class="df-card-media df-card-trigger" data-open-pdp="{{ df_id }}" aria-label="Inspect {{ df_title | escape }}">
+      <span class="df-card-badge">{{ df_badge | default: 'LIMITED RUN' }}</span>
+      {% if df_svg == 'scalp' %}
+        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ df_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><circle cx="120" cy="86" r="46" fill="#0B3D2E"/><circle cx="102" cy="116" r="10" fill="#8BC39E"/><circle cx="138" cy="116" r="10" fill="#8BC39E"/><rect x="92" y="138" width="56" height="10" rx="5" fill="#145A32"/></svg>
+      {% elsif df_svg == 'lumbar' %}
+        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ df_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><rect x="34" y="64" width="172" height="52" rx="22" fill="#0B3D2E"/><rect x="86" y="72" width="68" height="36" rx="14" fill="#239B56"/><circle cx="120" cy="90" r="9" fill="#F1EFE9"/></svg>
       {% else %}
-        <img src="{{ demo_img | asset_url }}" alt="{{ demo_title | escape }}" loading="lazy">
+        <img src="{{ df_img | asset_url }}" alt="{{ df_title | escape }}" loading="lazy">
       {% endif %}
-    </div>
-    <p class="df-card-cat">{{ demo_cat_label | default: 'COMFORT & RECOVERY' }}</p>
-    <h3 class="df-card-title">{{ demo_title }}</h3>
+    </button>
+    <p class="df-card-cat">{{ df_cat_label | default: 'COMFORT & RECOVERY' }}</p>
+    <h3 class="df-card-title"><button type="button" class="df-title-trigger" data-open-pdp="{{ df_id }}">{{ df_title }}</button></h3>
     <div class="df-card-rating">
       <span class="df-stars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="df-rating-text">{{ demo_rating | default: '4.9 (240)' }}</span>
+      <span class="df-rating-text">{{ df_rating | default: '4.9 (240)' }}</span>
     </div>
     <div class="df-card-price-row">
-      <span class="df-card-price">{{ demo_price }}</span>
-      <span class="df-card-compare">{{ demo_compare }}</span>
+      <span class="df-card-price">{{ df_price }}</span>
+      <span class="df-card-compare">{{ df_compare }}</span>
     </div>
     <div class="df-card-coupon">
       Up to {{ discount_pct }}% off &middot; Code <strong>{{ coupon }}</strong>
     </div>
     <div class="df-card-actions">
-      <button type="button" class="df-btn-outline" data-demo-add="{{ demo_title | escape }}" data-demo-price="{{ demo_price }}">
+      <button type="button" class="df-btn-outline" data-df-add="{{ df_id }}">
         Add to Cart
       </button>
-      <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid">
+      <button type="button" class="df-btn-solid" data-df-buy="{{ df_id }}">
         Order Now &#8599;
-      </a>
+      </button>
     </div>
   </article>
 {%- endif -%}
+"""
+
+    files["snippets/store-modals.liquid"] = """<!-- Product Detail + Verified Reviews Modal -->
+<div id="df-pdp-modal" class="df-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="df-modal-overlay" data-close-modals></div>
+  <div class="df-modal-box df-modal-lg">
+    <button type="button" class="df-modal-close df-icon-circle" data-close-modals aria-label="Close product modal">&times;</button>
+    <div id="df-pdp-modal-body"></div>
+  </div>
+</div>
+
+<!-- Express Checkout Modal -->
+<div id="df-checkout-modal" class="df-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Express Checkout">
+  <div class="df-modal-overlay" data-close-modals></div>
+  <div class="df-modal-box df-modal-md">
+    <button type="button" class="df-modal-close df-icon-circle" data-close-modals aria-label="Close checkout">&times;</button>
+    <div id="df-checkout-modal-body"></div>
+  </div>
+</div>
+
+<!-- Account & Order Tracking Modal -->
+<div id="df-account-modal" class="df-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Account & Order Tracking">
+  <div class="df-modal-overlay" data-close-modals></div>
+  <div class="df-modal-box df-modal-md">
+    <button type="button" class="df-modal-close df-icon-circle" data-close-modals aria-label="Close account modal">&times;</button>
+    <div id="df-account-modal-body"></div>
+  </div>
+</div>
 """
 
     files["snippets/side-menu-drawer.liquid"] = """<div id="df-side-drawer" class="df-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Side navigation menu">
@@ -561,7 +602,8 @@ def build_theme_files() -> dict[str, str]:
 """
 
     files["sections/header.liquid"] = """{%- assign is_policy = false -%}
-{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+{%- assign df_path = request.path | downcase -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' or df_path contains 'shipping-delivery' or df_path contains 'returns-exchanges' or df_path contains 'faq' -%}
   {%- assign is_policy = true -%}
 {%- endif -%}
 <header class="df-header{% if is_policy %} df-header-dark{% endif %}">
@@ -582,19 +624,20 @@ def build_theme_files() -> dict[str, str]:
       </a>
     </div>
 
-    <form action="{{ routes.search_url }}" method="get" class="df-search-desktop" role="search">
-      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.placeholder' | t }}">
-      <button type="submit" aria-label="{{ 'general.search.submit' | t }}">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </button>
-    </form>
+    <div class="df-search-wrap">
+      <form action="{{ routes.search_url }}" method="get" class="df-search-desktop" role="search" data-live-search-form>
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.placeholder' | t }}" data-live-search-input autocomplete="off">
+        <button type="submit" aria-label="{{ 'general.search.submit' | t }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </form>
+      <div id="df-search-results" class="df-search-dropdown" hidden></div>
+    </div>
 
     <div class="df-header-actions">
-      {% if shop.customer_accounts_enabled %}
-        <a href="{{ routes.account_url }}" class="df-icon-btn" aria-label="Account">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </a>
-      {% endif %}
+      <button type="button" class="df-icon-btn" data-open-account aria-label="Account &amp; Orders">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
       <a href="/pages/faqs" class="df-icon-btn df-hide-xs" aria-label="FAQs & Help">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </a>
@@ -607,8 +650,8 @@ def build_theme_files() -> dict[str, str]:
   </div>
 
   <div class="df-search-mobile-wrap">
-    <form action="{{ routes.search_url }}" method="get" class="df-search-mobile" role="search">
-      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.placeholder' | t }}">
+    <form action="{{ routes.search_url }}" method="get" class="df-search-mobile" role="search" data-live-search-form>
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.placeholder' | t }}" data-live-search-input autocomplete="off">
       <button type="submit" aria-label="{{ 'general.search.submit' | t }}">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
@@ -618,8 +661,8 @@ def build_theme_files() -> dict[str, str]:
   <nav class="df-subnav" aria-label="Storefront navigation">
     <div class="df-subnav-inner">
       <a href="{{ routes.all_products_collection_url }}">Shop All</a>
-      <a href="#flash-deals">Flash Deals <span class="df-new-pill">HOT</span></a>
-      <a href="#curated-collection">Curated Collection</a>
+      <a href="{{ routes.root_url }}#flash-deals">Flash Deals <span class="df-new-pill">HOT</span></a>
+      <a href="{{ routes.root_url }}#curated-collection">Curated Collection</a>
       <a href="/pages/shipping-delivery">Shipping &amp; Delivery</a>
       <a href="/pages/returns-exchanges">Returns &amp; Exchanges</a>
       <a href="/pages/faqs">FAQs</a>
@@ -912,16 +955,16 @@ def build_theme_files() -> dict[str, str]:
     </div>
 
     <div class="df-product-grid">
-      {%- assign col = collections[section.settings.collection] -%}
+      {%- assign col = collections[section.settings.collection] | default: collections.all -%}
       {%- if col != blank and col.products.size > 0 -%}
         {% for prod in col.products limit: section.settings.products_limit %}
           {% render 'product-card', product: prod, badge: 'LIMITED RUN' %}
         {% endfor %}
       {%- else -%}
-        {% render 'product-card', demo_title: 'Deep Tissue Percussion Massage Gun', demo_cat_label: 'MASSAGE GUNS', demo_cat_id: 'massage-guns', demo_price: '$79.00', demo_compare: '$129.00', demo_rating: '4.9 (284)', demo_badge: 'LIMITED RUN', demo_img: 'product-massage-gun.jpg' %}
-        {% render 'product-card', demo_title: 'Shiatsu Heated Neck & Shoulder Massager', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_price: '$64.00', demo_compare: '$98.00', demo_rating: '4.9 (312)', demo_badge: 'LIMITED RUN', demo_img: 'product-neck-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Warm Compress Eye & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_price: '$58.00', demo_compare: '$89.00', demo_rating: '4.8 (196)', demo_badge: 'LIMITED RUN', demo_img: 'product-eye-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Heated Air-Compression Foot & Calf Massager', demo_cat_label: 'FOOT & LEG', demo_cat_id: 'foot-leg', demo_price: '$94.00', demo_compare: '$145.00', demo_rating: '4.9 (174)', demo_badge: 'LIMITED RUN', demo_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'LIMITED RUN', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'LIMITED RUN', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
       {%- endif -%}
     </div>
   </div>
@@ -952,7 +995,8 @@ def build_theme_files() -> dict[str, str]:
         <h2 class="df-h2">{{ section.settings.heading }}</h2>
       </div>
       <div class="df-tabs" role="tablist" aria-label="Filter collection">
-        <button type="button" class="df-tab is-active" data-tab-filter="all">Featured</button>
+        <button type="button" class="df-tab is-active" data-tab-filter="all">All (7)</button>
+        <button type="button" class="df-tab" data-tab-filter="featured">Featured</button>
         <button type="button" class="df-tab" data-tab-filter="best-sellers">Best Sellers</button>
         <button type="button" class="df-tab" data-tab-filter="new-arrivals">New Arrivals</button>
       </div>
@@ -972,19 +1016,19 @@ def build_theme_files() -> dict[str, str]:
     </div>
 
     <div id="df-curated-grid" class="df-product-grid">
-      {%- assign col = collections[section.settings.collection] -%}
+      {%- assign col = collections[section.settings.collection] | default: collections.all -%}
       {%- if col != blank and col.products.size > 0 -%}
         {% for prod in col.products limit: section.settings.products_limit %}
           {% render 'product-card', product: prod, badge: 'CURATED' %}
         {% endfor %}
       {%- else -%}
-        {% render 'product-card', demo_title: 'Deep Tissue Percussion Massage Gun', demo_cat_label: 'MASSAGE GUNS', demo_cat_id: 'massage-guns', demo_tags: 'featured best-sellers', demo_price: '$79.00', demo_compare: '$129.00', demo_rating: '4.9 (284)', demo_badge: 'LIMITED RUN', demo_img: 'product-massage-gun.jpg' %}
-        {% render 'product-card', demo_title: 'Shiatsu Heated Neck & Shoulder Massager', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'featured best-sellers', demo_price: '$64.00', demo_compare: '$98.00', demo_rating: '4.9 (312)', demo_badge: 'BEST SELLER', demo_img: 'product-neck-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Warm Compress Eye & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured new-arrivals', demo_price: '$58.00', demo_compare: '$89.00', demo_rating: '4.8 (196)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-eye-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Heated Air-Compression Foot & Calf Massager', demo_cat_label: 'FOOT & LEG', demo_cat_id: 'foot-leg', demo_tags: 'featured best-sellers', demo_price: '$94.00', demo_compare: '$145.00', demo_rating: '4.9 (174)', demo_badge: 'LIMITED RUN', demo_img: 'product-foot-massager.jpg' %}
-        {% render 'product-card', demo_title: 'Orthopedic Cervical Contour Pillow & Wrap', demo_cat_label: 'SLEEP & SUPPORT', demo_cat_id: 'sleep-pillows', demo_tags: 'featured new-arrivals', demo_price: '$69.00', demo_compare: '$104.00', demo_rating: '4.9 (228)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-ergonomic-pillow.jpg' %}
-        {% render 'product-card', demo_title: 'Cordless 4-Head Scalp & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured best-sellers new-arrivals', demo_price: '$42.00', demo_compare: '$62.00', demo_rating: '4.8 (163)', demo_badge: 'BEST SELLER', demo_svg: 'scalp' %}
-        {% render 'product-card', demo_title: 'Heated Graphene Lumbar & Back Relief Belt', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'best-sellers new-arrivals', demo_price: '$54.00', demo_compare: '$79.00', demo_rating: '4.8 (141)', demo_badge: 'NEW ARRIVAL', demo_svg: 'lumbar' %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_tags: 'featured best-sellers', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'featured best-sellers', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured new-arrivals', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_tags: 'featured best-sellers', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_tags: 'featured new-arrivals', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', df_id: 'df-scalp-06', df_title: 'Cordless 4-Head Scalp & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured best-sellers new-arrivals', df_price: '$42.00', df_compare: '$62.00', df_rating: '4.8 (163)', df_badge: 'BEST SELLER', df_svg: 'scalp' %}
+        {% render 'product-card', df_id: 'df-lumbar-07', df_title: 'Heated Graphene Lumbar & Back Relief Belt', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'best-sellers new-arrivals', df_price: '$54.00', df_compare: '$79.00', df_rating: '4.8 (141)', df_badge: 'NEW ARRIVAL', df_svg: 'lumbar' %}
       {%- endif -%}
     </div>
   </div>
@@ -1352,15 +1396,23 @@ def build_theme_files() -> dict[str, str]:
     <div class="df-section-head">
       <div>
         <p class="df-eyebrow">DFORD Collection</p>
-        <h1 class="df-h2">{{ collection.title }}</h1>
+        <h1 class="df-h2">{{ collection.title | default: 'All Comfort & Recovery Essentials' }}</h1>
       </div>
     </div>
     <div class="df-product-grid">
-      {% for prod in collection.products %}
-        {% render 'product-card', product: prod, badge: 'DFORD' %}
+      {% if collection != blank and collection.products.size > 0 %}
+        {% for prod in collection.products %}
+          {% render 'product-card', product: prod, badge: 'DFORD' %}
+        {% endfor %}
       {% else %}
-        <p>No products found in this collection.</p>
-      {% endfor %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_tags: 'featured best-sellers', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'featured best-sellers', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured new-arrivals', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_tags: 'featured best-sellers', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_tags: 'featured new-arrivals', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', df_id: 'df-scalp-06', df_title: 'Cordless 4-Head Scalp & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured best-sellers new-arrivals', df_price: '$42.00', df_compare: '$62.00', df_rating: '4.8 (163)', df_badge: 'BEST SELLER', df_svg: 'scalp' %}
+        {% render 'product-card', df_id: 'df-lumbar-07', df_title: 'Heated Graphene Lumbar & Back Relief Belt', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'best-sellers new-arrivals', df_price: '$54.00', df_compare: '$79.00', df_rating: '4.8 (141)', df_badge: 'NEW ARRIVAL', df_svg: 'lumbar' %}
+      {% endif %}
     </div>
   </div>
 </section>
@@ -1376,9 +1428,11 @@ def build_theme_files() -> dict[str, str]:
   <div class="df-container">
     <h1 class="df-h2">{{ 'cart.title' | t }}</h1>
     {% if cart.item_count == 0 %}
-      <div class="df-empty-box">
-        <p>{{ 'cart.empty' | t }}</p>
-        <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid">Explore Collection</a>
+      <div id="df-cart-page-dynamic">
+        <div class="df-empty-box">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a href="{{ routes.root_url }}#curated-collection" class="df-btn-solid">Explore Collection</a>
+        </div>
       </div>
     {% else %}
       <form action="{{ routes.cart_url }}" method="post" class="df-cart-page-grid">
@@ -1427,7 +1481,7 @@ def build_theme_files() -> dict[str, str]:
 
     files["sections/main-page.liquid"] = """<section class="df-section">
   <div class="df-container">
-    <h1 class="df-h2">{{ page.title }}</h1>
+    <h1 class="df-h2">{{ page.title | default: 'DFORD Comfort & Recovery' }}</h1>
     <div class="df-rte">{{ page.content }}</div>
   </div>
 </section>
@@ -1439,15 +1493,142 @@ def build_theme_files() -> dict[str, str]:
 {% endschema %}
 """
 
+    files["sections/main-404.liquid"] = """{%- assign req_path = request.path | downcase -%}
+{%- if req_path contains 'shipping-delivery' -%}
+  <section class="df-policy-shell">
+    <div class="df-policy-container">
+      <div class="df-policy-top">
+        <a href="{{ routes.root_url }}" class="df-policy-back">&larr; Back to Storefront</a>
+        <nav class="df-policy-tabs" aria-label="Help policies">
+          <a href="/pages/shipping-delivery" class="is-active">Shipping &amp; Delivery</a>
+          <a href="/pages/returns-exchanges">Returns &amp; Exchanges</a>
+          <a href="/pages/faqs">FAQs</a>
+        </nav>
+      </div>
+      <div class="df-policy-note">DFORD is a Dropshipping store. Products are supplied by AliExpress.</div>
+      <p class="df-policy-eyebrow">Here to Help &middot; Global Logistics</p>
+      <h1 class="df-policy-h1">Shipping &amp; Delivery Policy</h1>
+      <p class="df-policy-intro">DFORD is a dropshipping store powered directly by vetted AliExpress suppliers (usually shipping from China). Standard international delivery takes <strong>15–35 business days</strong>.</p>
+      <div class="df-policy-ctas">
+        {% if settings.shipping_pdf_url != blank %}
+          <a href="{{ settings.shipping_pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">View Full Shipping &amp; Delivery Policy (PDF) &#8599;</a>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
+      </div>
+      <div class="df-policy-cards">
+        <div class="df-policy-card"><h2>Estimated Delivery Windows</h2><ul><li><strong>Standard Shipping:</strong> 15–35 business days worldwide.</li><li><strong>Priority Options:</strong> 10–20 business days where offered.</li></ul></div>
+        <div class="df-policy-card"><h2>Order Tracking</h2><ul><li>Tracking updates appear within 3–7 days after supplier dispatch via 17TRACK or your local carrier.</li></ul></div>
+      </div>
+    </div>
+  </section>
+{%- elsif req_path contains 'returns-exchanges' -%}
+  <section class="df-policy-shell">
+    <div class="df-policy-container">
+      <div class="df-policy-top">
+        <a href="{{ routes.root_url }}" class="df-policy-back">&larr; Back to Storefront</a>
+        <nav class="df-policy-tabs" aria-label="Help policies">
+          <a href="/pages/shipping-delivery">Shipping &amp; Delivery</a>
+          <a href="/pages/returns-exchanges" class="is-active">Returns &amp; Exchanges</a>
+          <a href="/pages/faqs">FAQs</a>
+        </nav>
+      </div>
+      <div class="df-policy-note">DFORD is a Dropshipping store. Products are supplied by AliExpress.</div>
+      <p class="df-policy-eyebrow">Here to Help &middot; Buyer Protection</p>
+      <h1 class="df-policy-h1">Returns &amp; Exchanges Policy</h1>
+      <p class="df-policy-intro">Because DFORD operates international dropshipping directly from AliExpress suppliers, change-of-mind returns are limited. However, <strong>damaged, defective, wrong, or lost items are fully covered</strong> when reported within 7 days of delivery.</p>
+      <div class="df-policy-ctas">
+        {% if settings.returns_pdf_url != blank %}
+          <a href="{{ settings.returns_pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">View Full Returns &amp; Exchanges Policy (PDF) &#8599;</a>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
+      </div>
+      <div class="df-policy-cards">
+        <div class="df-policy-card"><h2>Eligible for Refund or Reshipment</h2><ul><li>&middot; Damaged, broken, or defective item upon arrival</li><li>&middot; Incorrect model received or package lost in transit</li></ul></div>
+        <div class="df-policy-card"><h2>Not Eligible</h2><ul><li>&middot; Change of mind or buyer's remorse after delivery</li><li>&middot; Items used or damaged by customer</li></ul></div>
+      </div>
+    </div>
+  </section>
+{%- elsif req_path contains 'faq' -%}
+  <section class="df-policy-shell">
+    <div class="df-policy-container">
+      <div class="df-policy-top">
+        <a href="{{ routes.root_url }}" class="df-policy-back">&larr; Back to Storefront</a>
+        <nav class="df-policy-tabs" aria-label="Help policies">
+          <a href="/pages/shipping-delivery">Shipping &amp; Delivery</a>
+          <a href="/pages/returns-exchanges">Returns &amp; Exchanges</a>
+          <a href="/pages/faqs" class="is-active">FAQs</a>
+        </nav>
+      </div>
+      <div class="df-policy-note">DFORD is a Dropshipping store. Products are supplied by AliExpress.</div>
+      <p class="df-policy-eyebrow">Here to Help &middot; Knowledge Base</p>
+      <h1 class="df-policy-h1">Frequently Asked Questions</h1>
+      <p class="df-policy-intro">DFORD is a modern dropshipping brand powered by trusted AliExpress suppliers. Below are clear answers about our fulfillment model, delivery timelines, and buyer support.</p>
+      <div class="df-policy-ctas">
+        {% if settings.faq_pdf_url != blank %}
+          <a href="{{ settings.faq_pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">View Full FAQ (PDF) &#8599;</a>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save FAQ as PDF</button>
+        {% endif %}
+      </div>
+      <div class="df-faq-list">
+        <details open class="df-faq-item"><summary>What is DFORD and how does dropshipping work?</summary><p>DFORD is an online dropshipping store powered by vetted AliExpress suppliers who ship items directly from their warehouse to your address.</p></details>
+        <details class="df-faq-item"><summary>How long does shipping take and how do I track my order?</summary><p>Standard shipping takes 15–35 business days. Tracking numbers are emailed after dispatch and update within 3–7 days.</p></details>
+        <details class="df-faq-item"><summary>Can I change, cancel, or return my order?</summary><p>Cancellations are possible within a few hours before dispatch. Damaged, defective, or wrong items are covered within 7 days of delivery.</p></details>
+        <details class="df-faq-item"><summary>Are all products brand new?</summary><p>Yes, every product ships brand new in original supplier packaging.</p></details>
+      </div>
+    </div>
+  </section>
+{%- else -%}
+  <section class="df-section">
+    <div class="df-container">
+      <div class="df-section-head df-head-wrap">
+        <div>
+          <p class="df-eyebrow">DFORD Comfort &amp; Recovery</p>
+          <h1 class="df-h2">Explore the Full Collection</h1>
+        </div>
+        <a href="{{ routes.root_url }}" class="df-btn-solid">&larr; Return to Storefront</a>
+      </div>
+      <div class="df-product-grid">
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_tags: 'featured best-sellers', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'featured best-sellers', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured new-arrivals', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_tags: 'featured best-sellers', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_tags: 'featured new-arrivals', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', df_id: 'df-scalp-06', df_title: 'Cordless 4-Head Scalp & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured best-sellers new-arrivals', df_price: '$42.00', df_compare: '$62.00', df_rating: '4.8 (163)', df_badge: 'BEST SELLER', df_svg: 'scalp' %}
+        {% render 'product-card', df_id: 'df-lumbar-07', df_title: 'Heated Graphene Lumbar & Back Relief Belt', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'best-sellers new-arrivals', df_price: '$54.00', df_compare: '$79.00', df_rating: '4.8 (141)', df_badge: 'NEW ARRIVAL', df_svg: 'lumbar' %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Smart 404 & Policy Router",
+  "settings": []
+}
+{% endschema %}
+"""
+
     files["sections/main-search.liquid"] = """<section class="df-section">
   <div class="df-container">
     <h1 class="df-h2">Search Results{% if search.terms %} for "{{ search.terms | escape }}"{% endif %}</h1>
-    <div class="df-product-grid" style="margin-top:20px;">
-      {% for item in search.results %}
-        {% if item.object_type == 'product' %}
-          {% render 'product-card', product: item, badge: 'RESULT' %}
-        {% endif %}
-      {% endfor %}
+    <div id="df-search-page-grid" class="df-product-grid" style="margin-top:20px;">
+      {% if search.results.size > 0 %}
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item, badge: 'RESULT' %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_tags: 'featured best-sellers', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'featured best-sellers', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured new-arrivals', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_tags: 'featured best-sellers', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_tags: 'featured new-arrivals', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', df_id: 'df-scalp-06', df_title: 'Cordless 4-Head Scalp & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_tags: 'featured best-sellers new-arrivals', df_price: '$42.00', df_compare: '$62.00', df_rating: '4.8 (163)', df_badge: 'BEST SELLER', df_svg: 'scalp' %}
+        {% render 'product-card', df_id: 'df-lumbar-07', df_title: 'Heated Graphene Lumbar & Back Relief Belt', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_tags: 'best-sellers new-arrivals', df_price: '$54.00', df_compare: '$79.00', df_rating: '4.8 (141)', df_badge: 'NEW ARRIVAL', df_svg: 'lumbar' %}
+      {% endif %}
     </div>
   </div>
 </section>
@@ -1460,7 +1641,8 @@ def build_theme_files() -> dict[str, str]:
 """
 
     files["sections/footer.liquid"] = """{%- assign is_policy = false -%}
-{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+{%- assign df_path = request.path | downcase -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' or df_path contains 'shipping-delivery' or df_path contains 'returns-exchanges' or df_path contains 'faq' -%}
   {%- assign is_policy = true -%}
 {%- endif -%}
 <footer class="df-footer{% if is_policy %} df-footer-policy{% endif %}">
@@ -1481,11 +1663,11 @@ def build_theme_files() -> dict[str, str]:
     <div>
       <p class="df-footer-col-title">Collections</p>
       <ul class="df-footer-links">
-        <li><a href="{{ routes.all_products_collection_url }}">Massage Guns</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Neck &amp; Back</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Eye &amp; Scalp</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Foot &amp; Leg</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Sleep &amp; Support</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Massage Guns</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Neck &amp; Back</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Eye &amp; Scalp</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Foot &amp; Leg</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Sleep &amp; Support</a></li>
       </ul>
     </div>
 
@@ -1526,9 +1708,6 @@ def build_theme_files() -> dict[str, str]:
 {% endschema %}
 """
 
-    # ------------------------------------------------------------------
-    # 6. templates/ (Online Store 2.0 JSON Templates)
-    # ------------------------------------------------------------------
     files["templates/index.json"] = json.dumps(
         {
             "sections": {
@@ -1616,21 +1795,29 @@ def build_theme_files() -> dict[str, str]:
   <div class="df-container">
     <h1 class="df-h2">Collections</h1>
     <div class="df-product-grid" style="margin-top:20px;">
-      {% for col in collections %}
-        <article class="df-card">
-          <a href="{{ col.url }}" class="df-card-media">
-            {% if col.featured_image %}
-              <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
-            {% else %}
-              <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
-            {% endif %}
-          </a>
-          <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
-          <div class="df-card-actions">
-            <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
-          </div>
-        </article>
-      {% endfor %}
+      {% if collections.size > 0 %}
+        {% for col in collections %}
+          <article class="df-card">
+            <a href="{{ col.url }}" class="df-card-media">
+              {% if col.featured_image %}
+                <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
+              {% else %}
+                <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
+              {% endif %}
+            </a>
+            <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+            <div class="df-card-actions">
+              <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+      {% endif %}
     </div>
   </div>
 </section>
@@ -1678,7 +1865,7 @@ def build_theme_files() -> dict[str, str]:
     )
 
     files["templates/404.json"] = json.dumps(
-        {"sections": {"main": {"type": "main-page", "settings": {}}}, "order": ["main"]},
+        {"sections": {"main": {"type": "main-404", "settings": {}}}, "order": ["main"]},
         indent=2,
     )
 
@@ -2022,13 +2209,209 @@ button { font: inherit; cursor: pointer; }
 .df-footer-policy .df-footer-bottom { border-top-color: #27272a; }
 .df-footer-bottom-inner { max-width: 1360px; margin: 0 auto; padding: 18px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11px; color: #A8C4B2; }
 
-/* Toast */
+/* Interactive Modals, Live Search Dropdown, Quick-View & Checkout */
+.df-card-trigger { width: 100%; border: 0; padding: 0; text-align: left; }
+.df-title-trigger { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; text-align: left; }
+.df-title-trigger:hover { color: #0B3D2E; text-decoration: underline; }
+.df-search-wrap { position: relative; flex: 1; max-width: 460px; display: none; }
+@media (min-width: 768px) { .df-search-wrap { display: block; } .df-search-desktop { width: 100%; max-width: none; } }
+.df-search-dropdown { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #DCE3DD; border-radius: 10px; box-shadow: 0 18px 36px rgba(11,30,23,0.16); z-index: 50; max-height: 360px; overflow-y: auto; }
+.df-search-dropdown[hidden] { display: none; }
+.df-search-hit { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid #F0F3EF; background: #fff; text-align: left; }
+.df-search-hit:hover { background: #F4F8F5; }
+.df-search-hit img, .df-search-hit svg { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.df-search-hit-title { font-size: 13px; font-weight: 600; color: #14231C; }
+.df-search-hit-meta { font-size: 11px; color: #5C6B63; }
+
+.df-modal-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.df-modal-backdrop[hidden] { display: none; }
+.df-modal-overlay { position: fixed; inset: 0; background: rgba(11,30,23,0.56); backdrop-filter: blur(3px); }
+.df-modal-box { position: relative; z-index: 2; width: 100%; max-height: 90vh; overflow-y: auto; background: #fff; color: #14231C; border-radius: 16px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); }
+.df-modal-lg { max-width: 820px; }
+.df-modal-md { max-width: 540px; }
+.df-modal-close { position: sticky; top: 0; float: right; z-index: 4; }
+.df-field { width: 100%; border: 1px solid #DCE3DD; border-radius: 7px; padding: 9px 11px; font-size: 13px; background: #FAFBF9; color: #14231C; }
+.df-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 540px) { .df-form-grid { grid-template-columns: 1fr 1fr; } }
+.df-span-2 { grid-column: 1 / -1; }
+.df-review-card { border: 1px solid #E5E8E3; border-radius: 10px; padding: 12px; margin-top: 10px; background: #FAFBF9; }
+.df-review-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.df-review-photos img { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid #DCE3DD; }
+.df-cart-thumb-svg { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
 .df-toast { position: fixed; bottom: 14px; right: 14px; z-index: 80; display: flex; align-items: center; gap: 8px; background: #0B3D2E; color: #fff; padding: 12px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
 .df-toast[hidden] { display: none; }
 """
 
     files["assets/theme.js"] = """(function () {
-  var cfg = window.DFORD_SETTINGS || { couponCode: 'D4RD', couponPercent: 20 };
+  var cfg = window.DFORD_SETTINGS || { couponCode: 'D4RD', couponPercent: 20, freeShippingThreshold: 100, assets: {} };
+  var ASSET = cfg.assets || {};
+
+  var PRODUCTS = [
+    {
+      id: 'df-gun-01',
+      name: 'Deep Tissue Percussion Massage Gun',
+      category: 'massage-guns',
+      categoryLabel: 'MASSAGE GUNS',
+      price: 79.0,
+      originalPrice: 129.0,
+      rating: 4.9,
+      reviewsCount: 284,
+      image: ASSET['product-massage-gun.jpg'] || '',
+      variants: ['Deep Forest · 6 Heads', 'Moss Slate · 6 Heads', 'Obsidian Bark · 6 Heads'],
+      description: 'Whisper-quiet brushless torque motor delivers deep myofascial release across 6 calibrated speeds with 4 ergonomic interchangeable heads for shoulders, legs, and lower back.',
+      materials: 'Anodized matte aluminum shell, silicone grip, high-density EVA attachments',
+      deliveryNote: 'Ships from vetted AliExpress partner warehouse in fitted travel case (15–35 business days)'
+    },
+    {
+      id: 'df-neck-02',
+      name: 'Shiatsu Heated Neck & Shoulder Massager',
+      category: 'neck-back',
+      categoryLabel: 'NECK & BACK',
+      price: 64.0,
+      originalPrice: 98.0,
+      rating: 4.9,
+      reviewsCount: 312,
+      image: ASSET['product-neck-massager.jpg'] || '',
+      variants: ['Olive Linen', 'Sage Slate'],
+      description: 'Cordless 4D kneading nodes mimic a therapist’s thumb pressure along the cervical spine and trapezius with gentle 42°C soothing warmth and hands-free straps.',
+      materials: 'Breathable woven olive linen, soft vegan leather handles, 3D massage rollers',
+      deliveryNote: 'Includes USB-C fast charging cable and washable collar cover (15–35 business days)'
+    },
+    {
+      id: 'df-eye-03',
+      name: 'Warm Compress Eye & Temple Massager',
+      category: 'eye-head',
+      categoryLabel: 'EYE & SCALP',
+      price: 58.0,
+      originalPrice: 89.0,
+      rating: 4.8,
+      reviewsCount: 196,
+      image: ASSET['product-eye-massager.jpg'] || '',
+      variants: ['Moss Sage · 180° Fold', 'Warm Stone · 180° Fold'],
+      description: 'Gentle pneumatic temple compression paired with steady warm compress eases screen strain, sinus tension, and evening restlessness in a calming 15-minute cycle.',
+      materials: 'Matte moss polycarbonate, protein-leather eye cushion, champagne alloy hinge',
+      deliveryNote: 'Foldable travel pouch included; USB-C rechargeable battery (15–35 business days)'
+    },
+    {
+      id: 'df-foot-04',
+      name: 'Heated Air-Compression Foot & Calf Massager',
+      category: 'foot-leg',
+      categoryLabel: 'FOOT & LEG',
+      price: 94.0,
+      originalPrice: 145.0,
+      rating: 4.9,
+      reviewsCount: 174,
+      image: ASSET['product-foot-massager.jpg'] || '',
+      variants: ['Oatmeal Linen / Forest Dial', 'Soft Sage / Charcoal'],
+      description: 'Full-wrap rhythmic air compression and deep plantar rolling nodes melt away daily standing fatigue with adjustable heat and removable washable inner sleeves.',
+      materials: 'Oatmeal acoustic weave fabric, anodized forest-green dial, organic cotton lining',
+      deliveryNote: 'Dual-voltage plug adapter included; protected 15–35 business day transit'
+    },
+    {
+      id: 'df-pillow-05',
+      name: 'Orthopedic Cervical Contour Pillow & Wrap',
+      category: 'sleep-pillows',
+      categoryLabel: 'SLEEP & SUPPORT',
+      price: 69.0,
+      originalPrice: 104.0,
+      rating: 4.9,
+      reviewsCount: 228,
+      image: ASSET['product-ergonomic-pillow.jpg'] || '',
+      variants: ['Bamboo Oat + Forest Wrap', 'Pillow Only · Standard'],
+      description: 'Dual-height slow-rebound memory foam cradles healthy cervical posture for back and side sleepers, paired with a breathable merino comfort wrap for calm rest.',
+      materials: 'CertiPUR-grade slow-rebound memory foam, organic bamboo-knit zip cover',
+      deliveryNote: 'Vacuum-sealed eco sleeve expands to full loft within hours (15–35 business days)'
+    },
+    {
+      id: 'df-scalp-06',
+      name: 'Cordless 4-Head Scalp & Temple Massager',
+      category: 'eye-head',
+      categoryLabel: 'EYE & SCALP',
+      price: 42.0,
+      originalPrice: 62.0,
+      rating: 4.8,
+      reviewsCount: 163,
+      image: null,
+      illustration: 'scalp',
+      variants: ['Deep Forest · IPX7 Waterproof', 'Alabaster · IPX7 Waterproof'],
+      description: 'Seventy-six soft medical-grade silicone nodes gently knead the scalp wet or dry to release tension headaches, boost circulation, and prepare the body for sleep.',
+      materials: 'IPX7 waterproof matte shell, food-grade silicone kneading tips, magnetic dock',
+      deliveryNote: 'Includes countertop charging cradle and 4 replacement silicone heads (15–35 business days)'
+    },
+    {
+      id: 'df-lumbar-07',
+      name: 'Heated Graphene Lumbar & Back Relief Belt',
+      category: 'neck-back',
+      categoryLabel: 'NECK & BACK',
+      price: 54.0,
+      originalPrice: 79.0,
+      rating: 4.8,
+      reviewsCount: 141,
+      image: null,
+      illustration: 'lumbar',
+      variants: ['Sage Knit · M/L', 'Sage Knit · XL'],
+      description: 'Slim under-clothing lumbar wrap warms to soothing 45°C–55°C graphene heat in five seconds alongside three quiet pulse vibration modes for desk or travel comfort.',
+      materials: 'Breathable stretch neoprene, far-infrared graphene heating film, USB power bank slot',
+      deliveryNote: 'Includes extension strap and braided power cable (15–35 business days)'
+    }
+  ];
+
+  var STORE_KEY = 'dford_shopify_bag_v2';
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        return {
+          bag: Array.isArray(s.bag) ? s.bag : [],
+          coupon: s.coupon || null,
+          orders: Array.isArray(s.orders) ? s.orders : [],
+          reviews: Array.isArray(s.reviews) ? s.reviews : [],
+          wishlist: Array.isArray(s.wishlist) ? s.wishlist : []
+        };
+      }
+    } catch (e) {}
+    return { bag: [], coupon: null, orders: [], reviews: [], wishlist: [] };
+  }
+  var state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function svgVisual(kind) {
+    if (kind === 'scalp') {
+      return '<svg viewBox="0 0 240 180" width="100%" height="100%"><rect width="240" height="180" fill="#F5F3ED"/><circle cx="120" cy="86" r="46" fill="#0B3D2E"/><circle cx="102" cy="116" r="10" fill="#8BC39E"/><circle cx="138" cy="116" r="10" fill="#8BC39E"/><rect x="92" y="138" width="56" height="10" rx="5" fill="#145A32"/></svg>';
+    }
+    return '<svg viewBox="0 0 240 180" width="100%" height="100%"><rect width="240" height="180" fill="#F5F3ED"/><rect x="34" y="64" width="172" height="52" rx="22" fill="#0B3D2E"/><rect x="86" y="72" width="68" height="36" rx="14" fill="#239B56"/><circle cx="120" cy="90" r="9" fill="#F1EFE9"/></svg>';
+  }
+
+  function mediaMarkup(p) {
+    return p.image ? '<img src="' + p.image + '" alt="' + p.name.replace(/"/g, '') + '">' : svgVisual(p.illustration);
+  }
+
+  function findProd(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    }
+    return PRODUCTS[0];
+  }
+
+  function money(n) { return '$' + Number(n || 0).toFixed(2); }
+
+  function calcTotals(items) {
+    var list = items || state.bag;
+    var count = 0, subtotal = 0;
+    for (var i = 0; i < list.length; i++) {
+      count += list[i].qty;
+      subtotal += list[i].price * list[i].qty;
+    }
+    var target = String(cfg.couponCode || 'D4RD').toUpperCase();
+    var pct = Number(cfg.couponPercent || 20) / 100;
+    var discount = state.coupon === target ? Math.round(subtotal * pct * 100) / 100 : 0;
+    var after = Math.max(0, subtotal - discount);
+    var ship = subtotal === 0 || after >= Number(cfg.freeShippingThreshold || 100) ? 0 : 12;
+    return { count: count, subtotal: subtotal, discount: discount, shipping: ship, total: after + ship };
+  }
 
   function showToast(msg) {
     var toast = document.getElementById('df-toast');
@@ -2037,12 +2420,17 @@ button { font: inherit; cursor: pointer; }
     text.textContent = msg;
     toast.hidden = false;
     clearTimeout(window.__dfToastTimer);
-    window.__dfToastTimer = setTimeout(function () {
-      toast.hidden = true;
-    }, 3200);
+    window.__dfToastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
   }
 
-  // Rotating announcement bar
+  function closeAllModals() {
+    ['df-pdp-modal', 'df-checkout-modal', 'df-account-modal'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
+  }
+
+  // Announcement bar rotation
   var promoEl = document.getElementById('df-promo-text');
   var promos = window.DFORD_PROMOS || [];
   if (promoEl && promos.length > 1) {
@@ -2053,7 +2441,7 @@ button { font: inherit; cursor: pointer; }
     }, 4500);
   }
 
-  // Countdown timer
+  // Flash countdown
   var hEl = document.getElementById('df-cd-hours');
   var mEl = document.getElementById('df-cd-mins');
   var sEl = document.getElementById('df-cd-secs');
@@ -2061,12 +2449,9 @@ button { font: inherit; cursor: pointer; }
     var totalSeconds = 4 * 3600 + 38 * 60 + 22;
     setInterval(function () {
       totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 4 * 3600 + 38 * 60 + 22;
-      var h = Math.floor(totalSeconds / 3600);
-      var m = Math.floor((totalSeconds % 3600) / 60);
-      var s = totalSeconds % 60;
-      hEl.textContent = String(h).padStart(2, '0');
-      mEl.textContent = String(m).padStart(2, '0');
-      sEl.textContent = String(s).padStart(2, '0');
+      hEl.textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      mEl.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      sEl.textContent = String(totalSeconds % 60).padStart(2, '0');
     }, 1000);
   }
 
@@ -2074,33 +2459,312 @@ button { font: inherit; cursor: pointer; }
   var sideDrawer = document.getElementById('df-side-drawer');
   var cartDrawer = document.getElementById('df-cart-drawer');
 
-  document.querySelectorAll('[data-open-drawer]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (sideDrawer) sideDrawer.hidden = false;
+  function syncBagUI() {
+    var t = calcTotals();
+    var countBadge = document.getElementById('df-header-cart-count');
+    var drawerCount = document.getElementById('df-cart-drawer-count');
+    var subtotalEl = document.getElementById('df-cart-drawer-subtotal');
+    var itemsEl = document.getElementById('df-cart-drawer-items');
+
+    // Only manage DOM bag when user uses built-in DFORD catalog items (or if Shopify cart was empty)
+    if (state.bag.length > 0 && itemsEl) {
+      if (countBadge) countBadge.textContent = String(t.count);
+      if (drawerCount) drawerCount.textContent = String(t.count);
+      if (subtotalEl) subtotalEl.innerHTML = money(t.total) + (t.discount > 0 ? ' <small style="color:#145A32;">(' + state.coupon + ' -' + money(t.discount) + ')</small>' : '');
+      itemsEl.innerHTML = state.bag.map(function (item) {
+        var p = findProd(item.id);
+        var thumb = p.image ? '<img src="' + p.image + '" alt="' + item.name + '">' : '<div class="df-cart-thumb-svg">' + svgVisual(p.illustration) + '</div>';
+        return '<div class="df-cart-row">' + thumb +
+          '<div class="df-cart-row-info">' +
+            '<p class="df-cart-row-title">' + item.name + '</p>' +
+            '<p class="df-cart-row-variant">' + item.variant + '</p>' +
+            '<p class="df-cart-row-price">' + money(item.price * item.qty) + '</p>' +
+            '<div class="df-qty-controls">' +
+              '<button type="button" data-bag-qty="' + item.key + '" data-delta="-1">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" data-bag-qty="' + item.key + '" data-delta="1">+</button>' +
+              '<button type="button" class="df-remove-link" data-bag-remove="' + item.key + '">Remove</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } else if (itemsEl && state.bag.length === 0 && !cfg.hasShopifyCart) {
+      if (countBadge) countBadge.textContent = '0';
+      if (drawerCount) drawerCount.textContent = '0';
+      if (subtotalEl) subtotalEl.textContent = '$0.00';
+      itemsEl.innerHTML = '<div class="df-cart-empty"><p class="df-cart-empty-title">Your bag is empty</p><p class="df-cart-empty-sub">Add percussion massage guns, heated neck massagers, or sleep comfort essentials.</p><a href="#curated-collection" class="df-btn-solid" data-close-cart>Explore Collection</a></div>';
+    }
+  }
+
+  function addBagItem(prodId, variantName, openDrawerAfter) {
+    var p = findProd(prodId);
+    var v = variantName || p.variants[0];
+    var key = p.id + '::' + v;
+    var existing = null;
+    for (var i = 0; i < state.bag.length; i++) {
+      if (state.bag[i].key === key) { existing = state.bag[i]; break; }
+    }
+    if (existing) { existing.qty += 1; }
+    else { state.bag.push({ key: key, id: p.id, name: p.name, variant: v, price: p.price, qty: 1 }); }
+    saveState();
+    syncBagUI();
+    showToast(p.name + ' added to bag');
+    if (openDrawerAfter && cartDrawer) cartDrawer.hidden = false;
+  }
+
+  function openProductModal(prodId) {
+    var p = findProd(prodId);
+    var modal = document.getElementById('df-pdp-modal');
+    var body = document.getElementById('df-pdp-modal-body');
+    if (!modal || !body) return;
+
+    var prodReviews = state.reviews.filter(function (r) { return r.productId === p.id; });
+    var inWishlist = state.wishlist.indexOf(p.id) !== -1;
+    var variantOpts = p.variants.map(function (v) { return '<option value="' + v + '">' + v + '</option>'; }).join('');
+    var reviewHtml = prodReviews.length
+      ? prodReviews.map(function (r) {
+          var imgs = (r.photos || []).map(function (src) { return '<img src="' + src + '" alt="Customer review photo">'; }).join('');
+          return '<div class="df-review-card"><strong>' + r.title + '</strong> &middot; ' + r.rating + '&#9733;<br><small style="color:#5C6B63;">' + r.author + ' &middot; Verified Order ' + r.orderId + '</small><p style="margin:6px 0 0;font-size:12px;">' + r.comment + '</p>' + (imgs ? '<div class="df-review-photos">' + imgs + '</div>' : '') + '</div>';
+        }).join('')
+      : '<p style="font-size:12px;color:#5C6B63;">Rated ' + p.rating + '/5 across ' + p.reviewsCount + ' verified customers. Submit your review after ordering.</p>';
+
+    body.innerHTML =
+      '<div class="df-pdp-grid">' +
+        '<div class="df-pdp-media">' + mediaMarkup(p) + '</div>' +
+        '<div>' +
+          '<p class="df-eyebrow">' + p.categoryLabel + '</p>' +
+          '<h2 class="df-h2" style="margin-top:4px;">' + p.name + '</h2>' +
+          '<div class="df-card-price-row"><span class="df-card-price">' + money(p.price) + '</span><span class="df-card-compare">' + money(p.originalPrice) + '</span></div>' +
+          '<div class="df-card-coupon">Use code <strong>' + (cfg.couponCode || 'D4RD') + '</strong> for ' + (cfg.couponPercent || 20) + '% off</div>' +
+          '<p class="df-pdp-desc">' + p.description + '</p>' +
+          '<p style="font-size:12px;color:#5C6B63;"><strong>Materials:</strong> ' + p.materials + '</p>' +
+          '<label for="df-modal-variant" style="font-size:12px;font-weight:600;display:block;margin-top:10px;">Edition / Option</label>' +
+          '<select id="df-modal-variant" class="df-select">' + variantOpts + '</select>' +
+          '<div class="df-card-actions" style="grid-template-columns:1fr 1fr auto;">' +
+            '<button type="button" id="df-modal-add" class="df-btn-outline">Add to Bag</button>' +
+            '<button type="button" id="df-modal-buy" class="df-btn-solid">Order Now &rarr;</button>' +
+            '<button type="button" id="df-modal-wish" class="df-btn-outline" title="Save to Wishlist">' + (inWishlist ? '&#9829;' : '&#9825;') + '</button>' +
+          '</div>' +
+          '<p class="df-pdp-ship-note">' + p.deliveryNote + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div style="margin-top:20px;border-top:1px solid #EAECE6;padding-top:16px;">' +
+        '<h3 style="margin:0 0 8px;font-size:15px;">Customer Reviews &amp; Verified Photos</h3>' +
+        reviewHtml +
+        '<form id="df-review-form" class="df-form-grid" style="margin-top:14px;border-top:1px dashed #DCE3DD;padding-top:12px;">' +
+          '<input type="text" id="df-rev-order" class="df-field" placeholder="Order ID (e.g. DF-4821)" required>' +
+          '<input type="text" id="df-rev-author" class="df-field" placeholder="Your Name" required>' +
+          '<input type="text" id="df-rev-title" class="df-field" placeholder="Review headline" required>' +
+          '<select id="df-rev-rating" class="df-field"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select>' +
+          '<textarea id="df-rev-comment" class="df-field df-span-2" rows="2" placeholder="Share your experience..." required></textarea>' +
+          '<label class="df-span-2" style="font-size:11px;color:#5C6B63;">Attach photos (optional): <input type="file" id="df-rev-photos" accept="image/*" multiple></label>' +
+          '<button type="submit" class="df-btn-solid df-span-2">Submit Verified Review</button>' +
+        '</form>' +
+      '</div>';
+
+    modal.hidden = false;
+
+    document.getElementById('df-modal-add').addEventListener('click', function () {
+      var sel = document.getElementById('df-modal-variant');
+      closeAllModals();
+      addBagItem(p.id, sel ? sel.value : p.variants[0], true);
     });
-  });
-  document.querySelectorAll('[data-close-drawer]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      if (sideDrawer) sideDrawer.hidden = true;
+    document.getElementById('df-modal-buy').addEventListener('click', function () {
+      var sel = document.getElementById('df-modal-variant');
+      closeAllModals();
+      openCheckoutModal({ id: p.id, name: p.name, variant: sel ? sel.value : p.variants[0], price: p.price, qty: 1 });
     });
-  });
-  document.querySelectorAll('[data-open-cart]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (cartDrawer) cartDrawer.hidden = false;
+    document.getElementById('df-modal-wish').addEventListener('click', function () {
+      var idx = state.wishlist.indexOf(p.id);
+      if (idx === -1) { state.wishlist.push(p.id); showToast('Saved to wishlist'); }
+      else { state.wishlist.splice(idx, 1); showToast('Removed from wishlist'); }
+      saveState();
+      openProductModal(p.id);
     });
-  });
-  document.querySelectorAll('[data-close-cart]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      if (cartDrawer) cartDrawer.hidden = true;
+    document.getElementById('df-review-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var oid = document.getElementById('df-rev-order').value.trim().toUpperCase();
+      var validOrder = state.orders.some(function (o) { return o.orderId === oid; });
+      if (!validOrder) { showToast('Place an order first to submit a verified review'); return; }
+      var files = Array.prototype.slice.call(document.getElementById('df-rev-photos').files || [], 0, 3);
+      Promise.all(files.map(function (f) {
+        return new Promise(function (res) {
+          var fr = new FileReader();
+          fr.onload = function () { res(fr.result); };
+          fr.onerror = function () { res(''); };
+          fr.readAsDataURL(f);
+        });
+      })).then(function (imgs) {
+        state.reviews.unshift({
+          productId: p.id,
+          orderId: oid,
+          author: document.getElementById('df-rev-author').value.trim(),
+          title: document.getElementById('df-rev-title').value.trim(),
+          rating: Number(document.getElementById('df-rev-rating').value || 5),
+          comment: document.getElementById('df-rev-comment').value.trim(),
+          photos: imgs.filter(Boolean)
+        });
+        saveState();
+        showToast('Verified review published');
+        openProductModal(p.id);
+      });
     });
+  }
+
+  function openCheckoutModal(directItem) {
+    var items = directItem ? [directItem] : state.bag;
+    if (!items || items.length === 0) { showToast('Your bag is empty'); return; }
+    var t = calcTotals(items);
+    var modal = document.getElementById('df-checkout-modal');
+    var body = document.getElementById('df-checkout-modal-body');
+    if (!modal || !body) return;
+
+    body.innerHTML =
+      '<p class="df-eyebrow">DFORD Express Checkout</p>' +
+      '<h2 class="df-h2">Complete Your Order</h2>' +
+      '<div style="background:#FAFBF9;border:1px solid #E5E8E3;border-radius:10px;padding:12px;margin-top:10px;font-size:13px;">' +
+        items.map(function (it) { return '<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>' + it.qty + 'x ' + it.name + ' (' + it.variant + ')</span><strong>' + money(it.price * it.qty) + '</strong></div>'; }).join('') +
+        (t.discount > 0 ? '<div style="display:flex;justify-content:space-between;color:#145A32;"><span>Coupon ' + state.coupon + '</span><strong>-' + money(t.discount) + '</strong></div>' : '') +
+        '<div style="display:flex;justify-content:space-between;border-top:1px solid #DCE3DD;margin-top:6px;padding-top:6px;font-size:15px;"><span>Total (' + (t.shipping === 0 ? 'Free Shipping' : '$12 Shipping') + ')</span><strong>' + money(t.total) + '</strong></div>' +
+      '</div>' +
+      '<form id="df-express-checkout-form" class="df-form-grid">' +
+        '<input id="co-name" class="df-field" placeholder="Full Name" required>' +
+        '<input id="co-email" type="email" class="df-field" placeholder="Email Address" required>' +
+        '<input id="co-phone" class="df-field" placeholder="Phone Number" required>' +
+        '<select id="co-pay" class="df-field"><option value="Card">Credit / Debit Card</option><option value="COD">Cash on Delivery</option><option value="Wallet">Digital Wallet</option></select>' +
+        '<input id="co-addr" class="df-field df-span-2" placeholder="Street Shipping Address" required>' +
+        '<input id="co-city" class="df-field" placeholder="City" required>' +
+        '<input id="co-zip" class="df-field" placeholder="Postal Code" required>' +
+        '<button type="submit" class="df-btn-solid df-span-2" style="min-height:44px;">Confirm Order &mdash; ' + money(t.total) + '</button>' +
+      '</form>';
+
+    modal.hidden = false;
+
+    document.getElementById('df-express-checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var orderId = 'DF-' + Math.floor(1000 + Math.random() * 8999);
+      state.orders.unshift({
+        orderId: orderId,
+        customer: document.getElementById('co-name').value.trim(),
+        email: document.getElementById('co-email').value.trim(),
+        payment: document.getElementById('co-pay').value,
+        items: items.slice(),
+        total: t.total,
+        createdAt: new Date().toLocaleDateString()
+      });
+      if (!directItem) state.bag = [];
+      saveState();
+      syncBagUI();
+      body.innerHTML =
+        '<div style="text-align:center;padding:16px 8px;">' +
+          '<p class="df-eyebrow">Order Confirmed</p>' +
+          '<h2 class="df-h2">Thank You!</h2>' +
+          '<p style="font-size:14px;">Order ID: <strong>' + orderId + '</strong></p>' +
+          '<p style="font-size:12px;color:#5C6B63;">Standard AliExpress global delivery takes 15–35 business days. Use your Order ID in Account Tracker anytime or to post a verified photo review.</p>' +
+          '<button type="button" class="df-btn-solid" style="margin-top:12px;" data-close-modals>Continue Shopping</button>' +
+        '</div>';
+    });
+  }
+
+  function openAccountModal() {
+    var modal = document.getElementById('df-account-modal');
+    var body = document.getElementById('df-account-modal-body');
+    if (!modal || !body) return;
+
+    var ordersHtml = state.orders.length
+      ? state.orders.map(function (o) {
+          return '<div class="df-review-card"><strong>' + o.orderId + '</strong> &middot; ' + money(o.total) + ' (' + o.payment + ')<br><small style="color:#5C6B63;">Confirmed ' + o.createdAt + ' &middot; 15–35 business days supplier transit</small></div>';
+        }).join('')
+      : '<p style="font-size:12px;color:#5C6B63;">No orders placed yet. Place an order to receive a live DF-xxxx tracking ID.</p>';
+
+    var wishHtml = state.wishlist.length
+      ? state.wishlist.map(function (id) {
+          var p = findProd(id);
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EAECE6;"><span>' + p.name + '</span><button type="button" class="df-btn-outline" data-open-pdp="' + p.id + '">View</button></div>';
+        }).join('')
+      : '<p style="font-size:12px;color:#5C6B63;">Wishlist is currently empty.</p>';
+
+    body.innerHTML =
+      '<p class="df-eyebrow">DFORD Account</p>' +
+      '<h2 class="df-h2">Orders &amp; Wishlist</h2>' +
+      '<form id="df-track-form" class="df-coupon-form" style="margin-top:12px;">' +
+        '<input id="df-track-input" placeholder="Track Order ID (e.g. DF-4821)">' +
+        '<button type="submit" class="df-btn-solid">Track</button>' +
+      '</form>' +
+      '<div id="df-track-result" style="font-size:12px;margin-top:8px;color:#145A32;"></div>' +
+      '<h3 style="margin:18px 0 6px;font-size:14px;">Order History</h3>' + ordersHtml +
+      '<h3 style="margin:18px 0 6px;font-size:14px;">Saved Wishlist</h3>' + wishHtml;
+
+    modal.hidden = false;
+
+    document.getElementById('df-track-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('df-track-input').value.trim().toUpperCase();
+      var found = null;
+      for (var i = 0; i < state.orders.length; i++) {
+        if (state.orders[i].orderId === q) { found = state.orders[i]; break; }
+      }
+      var res = document.getElementById('df-track-result');
+      res.textContent = found
+        ? 'Order ' + found.orderId + ' confirmed — In AliExpress supplier dispatch queue (Est. 15–35 business days).'
+        : 'No matching order found for "' + q + '".';
+    });
+  }
+
+  // Global Event Delegation
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    if (t.closest('[data-open-drawer]')) { if (sideDrawer) sideDrawer.hidden = false; return; }
+    if (t.closest('[data-close-drawer]')) { if (sideDrawer) sideDrawer.hidden = true; return; }
+    if (t.closest('[data-open-cart]')) { syncBagUI(); if (cartDrawer) cartDrawer.hidden = false; return; }
+    if (t.closest('[data-close-cart]')) { if (cartDrawer) cartDrawer.hidden = true; return; }
+    if (t.closest('[data-close-modals]')) { closeAllModals(); return; }
+    if (t.closest('[data-open-account]')) { openAccountModal(); return; }
+
+    var pdpBtn = t.closest('[data-open-pdp]');
+    if (pdpBtn) { closeAllModals(); openProductModal(pdpBtn.getAttribute('data-open-pdp')); return; }
+
+    var dfAdd = t.closest('[data-df-add]');
+    if (dfAdd) { addBagItem(dfAdd.getAttribute('data-df-add'), null, true); return; }
+
+    var dfBuy = t.closest('[data-df-buy]');
+    if (dfBuy) {
+      var p = findProd(dfBuy.getAttribute('data-df-buy'));
+      openCheckoutModal({ id: p.id, name: p.name, variant: p.variants[0], price: p.price, qty: 1 });
+      return;
+    }
+
+    var bagQty = t.closest('[data-bag-qty]');
+    if (bagQty) {
+      var k = bagQty.getAttribute('data-bag-qty');
+      var d = Number(bagQty.getAttribute('data-delta'));
+      state.bag = state.bag.map(function (it) { return it.key === k ? Object.assign({}, it, { qty: it.qty + d }) : it; }).filter(function (it) { return it.qty > 0; });
+      saveState(); syncBagUI(); return;
+    }
+
+    var bagRem = t.closest('[data-bag-remove]');
+    if (bagRem) {
+      var rk = bagRem.getAttribute('data-bag-remove');
+      state.bag = state.bag.filter(function (it) { return it.key !== rk; });
+      saveState(); syncBagUI(); return;
+    }
+
+    var catLink = t.closest('[data-filter-category]');
+    if (catLink) {
+      var cat = catLink.getAttribute('data-filter-category');
+      document.querySelectorAll('#df-curated-grid .df-card').forEach(function (card) {
+        var c = card.getAttribute('data-category');
+        card.style.display = !cat || cat === 'all' || c === cat ? 'flex' : 'none';
+      });
+    }
   });
 
-  // Curated collection tabs & category filter
+  // Curated collection tabs
   document.querySelectorAll('[data-tab-filter]').forEach(function (tab) {
     tab.addEventListener('click', function () {
-      document.querySelectorAll('[data-tab-filter]').forEach(function (t) {
-        t.classList.remove('is-active');
-      });
+      document.querySelectorAll('[data-tab-filter]').forEach(function (x) { x.classList.remove('is-active'); });
       tab.classList.add('is-active');
       var filter = tab.getAttribute('data-tab-filter');
       document.querySelectorAll('#df-curated-grid .df-card').forEach(function (card) {
@@ -2110,17 +2774,27 @@ button { font: inherit; cursor: pointer; }
     });
   });
 
-  // Inline PDF viewer toggle on policy pages
-  document.querySelectorAll('[data-toggle-pdf]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var box = document.getElementById('df-inline-pdf');
-      if (!box) return;
-      box.hidden = !box.hidden;
-      btn.textContent = box.hidden ? 'Preview PDF Inside Page' : 'Hide Document Preview';
+  // Live header search dropdown + /search page client filtering
+  var searchDropdown = document.getElementById('df-search-results');
+  document.querySelectorAll('[data-live-search-input]').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      if (!searchDropdown) return;
+      var q = inp.value.trim().toLowerCase();
+      if (!q) { searchDropdown.hidden = true; return; }
+      var matches = PRODUCTS.filter(function (p) {
+        return p.name.toLowerCase().indexOf(q) !== -1 || p.categoryLabel.toLowerCase().indexOf(q) !== -1;
+      });
+      searchDropdown.innerHTML = matches.length
+        ? matches.map(function (p) {
+            return '<button type="button" class="df-search-hit" data-open-pdp="' + p.id + '">' + mediaMarkup(p) +
+              '<div><div class="df-search-hit-title">' + p.name + '</div><div class="df-search-hit-meta">' + p.categoryLabel + ' &middot; ' + money(p.price) + '</div></div></button>';
+          }).join('')
+        : '<div style="padding:12px;font-size:12px;color:#5C6B63;">No matching comfort products for "' + q + '"</div>';
+      searchDropdown.hidden = false;
     });
   });
 
-  // Shopify AJAX Add to Cart
+  // Native Shopify AJAX Add to Cart when real products are present
   document.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var variantId = btn.getAttribute('data-add-to-cart');
@@ -2138,34 +2812,35 @@ button { font: inherit; cursor: pointer; }
         })
         .then(function (cart) {
           var badge = document.getElementById('df-header-cart-count');
-          if (badge && typeof cart.item_count === 'number') {
-            badge.textContent = String(cart.item_count);
-          }
+          if (badge && typeof cart.item_count === 'number') badge.textContent = String(cart.item_count);
           if (cartDrawer) cartDrawer.hidden = false;
         })
-        .catch(function () {
-          showToast('Unable to update cart');
-        });
+        .catch(function () { showToast('Unable to update Shopify cart'); });
     });
   });
 
-  // Demo card fallback add feedback when no Shopify products exist yet
-  document.querySelectorAll('[data-demo-add]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var title = btn.getAttribute('data-demo-add') || 'Product';
-      showToast(title + ' — assign a Shopify collection in Theme Editor to enable live checkout');
+  // Cart drawer checkout override for built-in catalog bag
+  var checkoutLink = document.getElementById('df-checkout-link');
+  if (checkoutLink) {
+    checkoutLink.addEventListener('click', function (e) {
+      if (state.bag.length > 0 && !cfg.hasShopifyCart) {
+        e.preventDefault();
+        if (cartDrawer) cartDrawer.hidden = true;
+        openCheckoutModal(null);
+      }
     });
-  });
+  }
 
-  // Coupon activation (D4RD)
+  // Coupon handling (D4RD)
   function handleCoupon(codeValue, noteEl) {
     var code = String(codeValue || '').trim().toUpperCase();
     var target = String(cfg.couponCode || 'D4RD').toUpperCase();
     if (code === target) {
-      try { sessionStorage.setItem('dford_coupon', target); } catch (e) {}
-      var checkoutLink = document.getElementById('df-checkout-link');
+      state.coupon = target;
+      saveState();
+      syncBagUI();
       if (checkoutLink) checkoutLink.setAttribute('href', '/checkout?discount=' + encodeURIComponent(target));
-      if (noteEl) noteEl.textContent = 'Coupon ' + target + ' (' + cfg.couponPercent + '% off) will apply at checkout.';
+      if (noteEl) noteEl.textContent = 'Coupon ' + target + ' (' + cfg.couponPercent + '% off) activated.';
       showToast('Coupon ' + target + ' applied (' + cfg.couponPercent + '% off)');
     } else {
       if (noteEl) noteEl.textContent = 'Invalid code. Try ' + target + '.';
@@ -2182,7 +2857,6 @@ button { font: inherit; cursor: pointer; }
       handleCoupon(input ? input.value : '', note);
     });
   }
-
   var inlineCouponForm = document.getElementById('df-inline-coupon-form');
   if (inlineCouponForm) {
     inlineCouponForm.addEventListener('submit', function (e) {
@@ -2191,6 +2865,33 @@ button { font: inherit; cursor: pointer; }
       handleCoupon(input ? input.value : '', null);
     });
   }
+
+  // Inline PDF viewer toggle
+  document.querySelectorAll('[data-toggle-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.getElementById('df-inline-pdf');
+      if (!box) return;
+      box.hidden = !box.hidden;
+      btn.textContent = box.hidden ? 'Preview PDF Inside Page' : 'Hide Document Preview';
+    });
+  });
+
+  // Render full /cart page bag if opened before native Shopify products exist
+  var dynamicCart = document.getElementById('df-cart-page-dynamic');
+  if (dynamicCart && state.bag.length > 0) {
+    var ct = calcTotals();
+    dynamicCart.innerHTML =
+      '<div class="df-cart-page-grid"><div class="df-cart-page-items">' +
+      state.bag.map(function (it) {
+        var p = findProd(it.id);
+        return '<div class="df-cart-page-row">' + mediaMarkup(p) + '<div class="df-cart-page-meta"><h3>' + it.name + '</h3><p>' + it.variant + '</p><p class="df-card-price">' + money(it.price * it.qty) + ' (' + it.qty + 'x)</p></div></div>';
+      }).join('') +
+      '</div><aside class="df-cart-summary"><h2>Order Summary</h2><div class="df-cart-subtotal-row"><span>Total</span><strong>' + money(ct.total) + '</strong></div><button type="button" id="df-page-checkout-btn" class="df-btn-solid" style="width:100%;">Proceed to Checkout</button></aside></div>';
+    var pageBtn = document.getElementById('df-page-checkout-btn');
+    if (pageBtn) pageBtn.addEventListener('click', function () { openCheckoutModal(null); });
+  }
+
+  syncBagUI();
 })();
 """
 

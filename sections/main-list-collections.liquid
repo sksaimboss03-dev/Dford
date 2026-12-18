@@ -2,21 +2,29 @@
   <div class="df-container">
     <h1 class="df-h2">Collections</h1>
     <div class="df-product-grid" style="margin-top:20px;">
-      {% for col in collections %}
-        <article class="df-card">
-          <a href="{{ col.url }}" class="df-card-media">
-            {% if col.featured_image %}
-              <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
-            {% else %}
-              <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
-            {% endif %}
-          </a>
-          <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
-          <div class="df-card-actions">
-            <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
-          </div>
-        </article>
-      {% endfor %}
+      {% if collections.size > 0 %}
+        {% for col in collections %}
+          <article class="df-card">
+            <a href="{{ col.url }}" class="df-card-media">
+              {% if col.featured_image %}
+                <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
+              {% else %}
+                <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
+              {% endif %}
+            </a>
+            <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+            <div class="df-card-actions">
+              <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% render 'product-card', df_id: 'df-gun-01', df_title: 'Deep Tissue Percussion Massage Gun', df_cat_label: 'MASSAGE GUNS', df_cat_id: 'massage-guns', df_price: '$79.00', df_compare: '$129.00', df_rating: '4.9 (284)', df_badge: 'LIMITED RUN', df_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', df_id: 'df-neck-02', df_title: 'Shiatsu Heated Neck & Shoulder Massager', df_cat_label: 'NECK & BACK', df_cat_id: 'neck-back', df_price: '$64.00', df_compare: '$98.00', df_rating: '4.9 (312)', df_badge: 'BEST SELLER', df_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-eye-03', df_title: 'Warm Compress Eye & Temple Massager', df_cat_label: 'EYE & SCALP', df_cat_id: 'eye-head', df_price: '$58.00', df_compare: '$89.00', df_rating: '4.8 (196)', df_badge: 'NEW ARRIVAL', df_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-foot-04', df_title: 'Heated Air-Compression Foot & Calf Massager', df_cat_label: 'FOOT & LEG', df_cat_id: 'foot-leg', df_price: '$94.00', df_compare: '$145.00', df_rating: '4.9 (174)', df_badge: 'LIMITED RUN', df_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', df_id: 'df-pillow-05', df_title: 'Orthopedic Cervical Contour Pillow & Wrap', df_cat_label: 'SLEEP & SUPPORT', df_cat_id: 'sleep-pillows', df_price: '$69.00', df_compare: '$104.00', df_rating: '4.9 (228)', df_badge: 'NEW ARRIVAL', df_img: 'product-ergonomic-pillow.jpg' %}
+      {% endif %}
     </div>
   </div>
 </section>

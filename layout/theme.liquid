@@ -35,14 +35,26 @@
       couponPercent: {{ settings.coupon_percent | default: 20 | json }},
       freeShippingThreshold: {{ settings.free_shipping_threshold | default: 100 | json }},
       moneyFormat: {{ shop.money_format | json }},
+      rootUrl: {{ routes.root_url | json }},
       cartUrl: {{ routes.cart_url | json }},
       cartAddUrl: {{ routes.cart_add_url | json }},
-      cartChangeUrl: {{ routes.cart_change_url | json }}
+      cartChangeUrl: {{ routes.cart_change_url | json }},
+      hasShopifyCart: {% if cart.item_count > 0 or collections.all.products.size > 0 %}true{% else %}false{% endif %},
+      assets: {
+        'dford-logo.png': {{ 'dford-logo.png' | asset_url | json }},
+        'hero-comfort-recovery.jpg': {{ 'hero-comfort-recovery.jpg' | asset_url | json }},
+        'product-massage-gun.jpg': {{ 'product-massage-gun.jpg' | asset_url | json }},
+        'product-neck-massager.jpg': {{ 'product-neck-massager.jpg' | asset_url | json }},
+        'product-eye-massager.jpg': {{ 'product-eye-massager.jpg' | asset_url | json }},
+        'product-foot-massager.jpg': {{ 'product-foot-massager.jpg' | asset_url | json }},
+        'product-ergonomic-pillow.jpg': {{ 'product-ergonomic-pillow.jpg' | asset_url | json }}
+      }
     };
   </script>
 </head>
 {%- assign is_policy_page = false -%}
-{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+{%- assign df_path = request.path | downcase -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' or df_path contains 'shipping-delivery' or df_path contains 'returns-exchanges' or df_path contains 'faq' -%}
   {%- assign is_policy_page = true -%}
 {%- endif -%}
 <body class="df-body{% if is_policy_page %} df-policy-theme{% endif %}">
@@ -59,6 +71,7 @@
 
   {% render 'side-menu-drawer' %}
   {% render 'cart-drawer' %}
+  {% render 'store-modals' %}
 
   <div id="df-toast" class="df-toast" role="status" aria-live="polite" hidden>
     <span class="df-toast-dot">&#10003;</span>

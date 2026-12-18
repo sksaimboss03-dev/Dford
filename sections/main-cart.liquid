@@ -2,9 +2,11 @@
   <div class="df-container">
     <h1 class="df-h2">{{ 'cart.title' | t }}</h1>
     {% if cart.item_count == 0 %}
-      <div class="df-empty-box">
-        <p>{{ 'cart.empty' | t }}</p>
-        <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid">Explore Collection</a>
+      <div id="df-cart-page-dynamic">
+        <div class="df-empty-box">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a href="{{ routes.root_url }}#curated-collection" class="df-btn-solid">Explore Collection</a>
+        </div>
       </div>
     {% else %}
       <form action="{{ routes.cart_url }}" method="post" class="df-cart-page-grid">

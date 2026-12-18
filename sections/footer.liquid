@@ -1,5 +1,6 @@
 {%- assign is_policy = false -%}
-{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+{%- assign df_path = request.path | downcase -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' or df_path contains 'shipping-delivery' or df_path contains 'returns-exchanges' or df_path contains 'faq' -%}
   {%- assign is_policy = true -%}
 {%- endif -%}
 <footer class="df-footer{% if is_policy %} df-footer-policy{% endif %}">
@@ -20,11 +21,11 @@
     <div>
       <p class="df-footer-col-title">Collections</p>
       <ul class="df-footer-links">
-        <li><a href="{{ routes.all_products_collection_url }}">Massage Guns</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Neck &amp; Back</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Eye &amp; Scalp</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Foot &amp; Leg</a></li>
-        <li><a href="{{ routes.all_products_collection_url }}">Sleep &amp; Support</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Massage Guns</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Neck &amp; Back</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Eye &amp; Scalp</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Foot &amp; Leg</a></li>
+        <li><a href="{{ routes.root_url }}#curated-collection">Sleep &amp; Support</a></li>
       </ul>
     </div>
 
