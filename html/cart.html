@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFORD — Your Shopping Bag</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="df-header">
+    <div class="df-header-bar">
+      <a href="./index.html" class="df-logo-link">
+        <span class="df-logo-badge"><img src="./assets/media/dford-logo.png" alt="DFORD Logo" /></span>
+        <span class="df-logo-wordmark">DFORD</span>
+      </a>
+      <a href="./index.html" class="df-text-link">&larr; Continue Shopping</a>
+    </div>
+  </header>
+
+  <main class="df-section">
+    <div class="df-container">
+      <p class="df-eyebrow">Your Selection</p>
+      <h1 class="df-h2">Your Shopping Bag</h1>
+      <div id="df-full-cart-root"></div>
+    </div>
+  </main>
+
+  <div id="df-checkout-modal" class="df-modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="df-modal-overlay" data-close-modal></div>
+    <div class="df-modal-card" style="max-width:500px">
+      <div class="df-modal-head">
+        <strong style="font-size:15px">Complete Order</strong>
+        <button type="button" class="df-icon-circle" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="df-checkout-form" class="df-modal-body" style="display:grid;gap:10px">
+        <div id="df-checkout-summary" style="background:#F2F7F3;border:1px solid #CFE2D4;padding:10px 12px;border-radius:8px;font-size:12px;color:#145A32"></div>
+        <input type="text" required placeholder="Full Name" class="df-field" />
+        <input type="email" required placeholder="Email Address" class="df-field" />
+        <input type="tel" required placeholder="Phone Number" class="df-field" />
+        <input type="text" required placeholder="Street Address" class="df-field" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input type="text" required placeholder="City" class="df-field" />
+          <input type="text" required placeholder="Postal Code" class="df-field" />
+        </div>
+        <button type="submit" class="df-btn-solid" style="min-height:42px;margin-top:4px">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="df-toast" class="df-toast" role="status" hidden>
+    <span>&#10003;</span>
+    <span id="df-toast-text"></span>
+  </div>
+
+  <script src="./assets/js/store.js" defer></script>
+</body>
+</html>
