@@ -1,0 +1,8 @@
+{
+  "name": "DFORD — Considered Everyday Luxury",
+  "description": "DFORD comfort and recovery dropshipping storefront featuring deep tissue massage guns, heated neck and eye massagers, compression foot care, and ergonomic sleep essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
