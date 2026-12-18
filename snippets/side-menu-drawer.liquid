@@ -1,0 +1,41 @@
+<div id="df-side-drawer" class="df-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Side navigation menu">
+  <div class="df-drawer-overlay" data-close-drawer></div>
+  <aside class="df-side-panel">
+    <div class="df-side-top">
+      <div class="df-side-brand-row">
+        <a href="{{ routes.root_url }}" class="df-side-brand">{{ shop.name | default: 'DFORD' }}</a>
+        <button type="button" class="df-side-close" data-close-drawer aria-label="Close menu">&times;</button>
+      </div>
+      <p class="df-side-tagline">Explore a world of considered essentials.</p>
+      <form action="{{ routes.search_url }}" method="get" class="df-side-search">
+        <input type="search" name="q" placeholder="Find your favorite..." aria-label="Search store">
+        <button type="submit" aria-label="Search">&#128269;</button>
+      </form>
+    </div>
+
+    <nav class="df-side-nav" aria-label="Main collections">
+      <ul class="df-side-list">
+        <li><a href="{{ routes.all_products_collection_url }}"><span>Shop All</span><span>&rarr;</span></a></li>
+        <li><a href="#curated-collection" data-close-drawer><span>Massage Guns</span><span>&rarr;</span></a></li>
+        <li><a href="#curated-collection" data-close-drawer><span>Neck &amp; Back</span><span>&rarr;</span></a></li>
+        <li><a href="#curated-collection" data-close-drawer><span>Eye &amp; Scalp</span><span>&rarr;</span></a></li>
+        <li><a href="#curated-collection" data-close-drawer><span>Foot &amp; Leg</span><span>&rarr;</span></a></li>
+        <li><a href="#curated-collection" data-close-drawer><span>Sleep &amp; Support</span><span>&rarr;</span></a></li>
+        <li><a href="#flash-deals" data-close-drawer><span>Flash Deals</span><span>&rarr;</span></a></li>
+      </ul>
+
+      <div class="df-side-help">
+        <p class="df-side-help-label">Here to Help</p>
+        <ul class="df-side-help-list">
+          <li><a href="/pages/shipping-delivery"><span>Shipping &amp; Delivery</span><span>&rarr;</span></a></li>
+          <li><a href="/pages/returns-exchanges"><span>Returns &amp; Exchanges</span><span>&rarr;</span></a></li>
+          <li><a href="/pages/faqs"><span>FAQs</span><span>&rarr;</span></a></li>
+          <li><a href="{{ routes.cart_url }}"><span>My Bag</span><span>&rarr;</span></a></li>
+        </ul>
+        <div class="df-side-social">
+          {% render 'social-bubbles', surface: 'light' %}
+        </div>
+      </div>
+    </nav>
+  </aside>
+</div>

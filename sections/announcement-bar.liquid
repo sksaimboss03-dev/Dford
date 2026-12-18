@@ -1,0 +1,39 @@
+<div class="df-promo-bar">
+  <div class="df-promo-inner">
+    <p id="df-promo-text" class="df-promo-text">
+      {{ section.settings.message_1 }}
+    </p>
+  </div>
+</div>
+<script>
+  window.DFORD_PROMOS = [
+    {{ section.settings.message_1 | json }},
+    {{ section.settings.message_2 | json }},
+    {{ section.settings.message_3 | json }}
+  ].filter(Boolean);
+</script>
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message_1",
+      "label": "Message 1",
+      "default": "Comfort & Recovery Event — Save 20% with Code D4RD & Complimentary Delivery Over $100"
+    },
+    {
+      "type": "text",
+      "id": "message_2",
+      "label": "Message 2",
+      "default": "Use Code D4RD at Checkout for 20% Off Massage Guns, Neck Wraps & Sleep Essentials"
+    },
+    {
+      "type": "text",
+      "id": "message_3",
+      "label": "Message 3",
+      "default": "DFORD Dropshipping Store · Direct AliExpress Supplier Delivery in 15–35 Days"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary | default: '#0B3D2E' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root {
+      --df-primary: {{ settings.color_primary | default: '#0B3D2E' }};
+      --df-secondary: {{ settings.color_secondary | default: '#145A32' }};
+      --df-cream: {{ settings.color_hero_cream | default: '#F1EFE9' }};
+      --df-surface: {{ settings.color_surface | default: '#FAFBF9' }};
+      --df-ink: {{ settings.color_ink | default: '#14231C' }};
+    }
+  </style>
+  <script>
+    window.DFORD_SETTINGS = {
+      couponCode: {{ settings.coupon_code | default: 'D4RD' | json }},
+      couponPercent: {{ settings.coupon_percent | default: 20 | json }},
+      freeShippingThreshold: {{ settings.free_shipping_threshold | default: 100 | json }},
+      moneyFormat: {{ shop.money_format | json }},
+      cartUrl: {{ routes.cart_url | json }},
+      cartAddUrl: {{ routes.cart_add_url | json }},
+      cartChangeUrl: {{ routes.cart_change_url | json }}
+    };
+  </script>
+</head>
+{%- assign is_policy_page = false -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+  {%- assign is_policy_page = true -%}
+{%- endif -%}
+<body class="df-body{% if is_policy_page %} df-policy-theme{% endif %}">
+  <a class="df-skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {% render 'side-menu-drawer' %}
+  {% render 'cart-drawer' %}
+
+  <div id="df-toast" class="df-toast" role="status" aria-live="polite" hidden>
+    <span class="df-toast-dot">&#10003;</span>
+    <span id="df-toast-text"></span>
+  </div>
+
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

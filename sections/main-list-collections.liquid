@@ -1,0 +1,28 @@
+<section class="df-section">
+  <div class="df-container">
+    <h1 class="df-h2">Collections</h1>
+    <div class="df-product-grid" style="margin-top:20px;">
+      {% for col in collections %}
+        <article class="df-card">
+          <a href="{{ col.url }}" class="df-card-media">
+            {% if col.featured_image %}
+              <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% else %}
+              <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% endif %}
+          </a>
+          <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+          <div class="df-card-actions">
+            <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collections Directory",
+  "settings": []
+}
+{% endschema %}

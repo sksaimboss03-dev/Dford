@@ -1,0 +1,110 @@
+<section class="df-hero">
+  <div class="df-hero-inner">
+    <div class="df-hero-copy">
+      <p class="df-hero-eyebrow">
+        <span class="df-hero-line" aria-hidden="true"></span>
+        <span>{{ section.settings.eyebrow }}</span>
+      </p>
+      <h1 class="df-hero-title">
+        {{ section.settings.heading_line_1 }}<br>
+        {{ section.settings.heading_line_2 }}<br>
+        <span class="df-hero-italic">{{ section.settings.heading_accent }}</span>
+      </h1>
+      <p class="df-hero-sub">{{ section.settings.subtext }}</p>
+      <div class="df-hero-ctas">
+        <a href="{{ section.settings.primary_link | default: '#curated-collection' }}" class="df-hero-btn">
+          <span>{{ section.settings.primary_label }}</span>
+          <span>&rarr;</span>
+        </a>
+        <a href="{{ section.settings.secondary_link | default: '#our-story' }}" class="df-hero-link">
+          {{ section.settings.secondary_label }}
+        </a>
+      </div>
+      <p class="df-hero-footnote">{{ section.settings.footnote }}</p>
+    </div>
+
+    <div class="df-hero-media">
+      {% if section.settings.hero_image != blank %}
+        <img src="{{ section.settings.hero_image | image_url: width: 1400 }}" alt="{{ section.settings.heading_line_1 | escape }}">
+      {% else %}
+        <img src="{{ 'hero-comfort-recovery.jpg' | asset_url }}" alt="DFORD comfort and recovery essentials">
+      {% endif %}
+      <div class="df-hero-feather" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero Split Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Photo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Everyday Comfort & Recovery"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "Deep relief."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "Daily calm."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Accent Word (Italic Emerald)",
+      "default": "Naturally."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Description",
+      "default": "Whisper-quiet percussion massage guns, heated shiatsu wraps, and ergonomic rest essentials thoughtfully selected for deep comfort at home."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary Button Label",
+      "default": "Explore the Collection"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary Link Label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary Link URL"
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Desktop Footnote",
+      "default": "Curated quality · Timeless design"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Split Banner"
+    }
+  ]
+}
+{% endschema %}

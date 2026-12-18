@@ -1,0 +1,60 @@
+<div id="df-cart-drawer" class="df-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Shopping Bag">
+  <div class="df-drawer-overlay" data-close-cart></div>
+  <aside class="df-cart-panel">
+    <div class="df-cart-head">
+      <div>
+        <p class="df-cart-eyebrow">Your Selection</p>
+        <h2>Shopping Bag (<span id="df-cart-drawer-count">{{ cart.item_count }}</span>)</h2>
+      </div>
+      <button type="button" class="df-icon-circle" data-close-cart aria-label="Close bag">&times;</button>
+    </div>
+
+    <div id="df-cart-drawer-items" class="df-cart-items">
+      {% if cart.item_count == 0 %}
+        <div class="df-cart-empty">
+          <p class="df-cart-empty-title">Your bag is empty</p>
+          <p class="df-cart-empty-sub">Add percussion massage guns, heated neck massagers, or sleep comfort essentials.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid" data-close-cart>Explore Collection</a>
+        </div>
+      {% else %}
+        {% for item in cart.items %}
+          <div class="df-cart-row" data-line-key="{{ item.key }}">
+            {% if item.image %}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}">
+            {% endif %}
+            <div class="df-cart-row-info">
+              <p class="df-cart-row-title">{{ item.product.title }}</p>
+              {% unless item.product.has_only_default_variant %}
+                <p class="df-cart-row-variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <p class="df-cart-row-price">{{ item.final_line_price | money }}</p>
+              <div class="df-qty-controls">
+                <button type="button" data-cart-qty="{{ item.key }}" data-next-qty="{{ item.quantity | minus: 1 }}">-</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" data-cart-qty="{{ item.key }}" data-next-qty="{{ item.quantity | plus: 1 }}">+</button>
+                <button type="button" class="df-remove-link" data-cart-qty="{{ item.key }}" data-next-qty="0">Remove</button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="df-cart-foot">
+      <form id="df-drawer-coupon-form" class="df-coupon-form">
+        <input type="text" id="df-drawer-coupon-input" placeholder="Coupon code ({{ settings.coupon_code | default: 'D4RD' }})" aria-label="Discount code">
+        <button type="submit" class="df-btn-outline">Apply</button>
+      </form>
+      <p id="df-drawer-coupon-note" class="df-coupon-note"></p>
+
+      <div class="df-cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="df-cart-drawer-subtotal">{{ cart.total_price | money }}</strong>
+      </div>
+      <div class="df-cart-foot-actions">
+        <a href="{{ routes.cart_url }}" class="df-btn-outline">View Bag</a>
+        <a href="/checkout" id="df-checkout-link" class="df-btn-solid">Checkout &rarr;</a>
+      </div>
+    </div>
+  </aside>
+</div>

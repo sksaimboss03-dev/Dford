@@ -1,0 +1,51 @@
+<section class="df-section">
+  <div class="df-container">
+    <div class="df-editorial-grid">
+      <div class="df-editorial-card df-editorial-cream">
+        <div class="df-editorial-copy">
+          <p class="df-eyebrow">{{ section.settings.left_eyebrow }}</p>
+          <h3 class="df-h3">{{ section.settings.left_title }}</h3>
+          <p class="df-editorial-sub">{{ section.settings.left_sub }}</p>
+          <a href="{{ section.settings.left_link | default: '#curated-collection' }}" class="df-text-link">{{ section.settings.left_cta }} &rarr;</a>
+        </div>
+        <div class="df-editorial-media">
+          <img src="{{ 'product-neck-massager.jpg' | asset_url }}" alt="{{ section.settings.left_title | escape }}">
+        </div>
+      </div>
+
+      <div class="df-editorial-card df-editorial-sage">
+        <div class="df-editorial-copy">
+          <p class="df-eyebrow">{{ section.settings.right_eyebrow }}</p>
+          <h3 class="df-h3">{{ section.settings.right_title }}</h3>
+          <p class="df-editorial-sub">{{ section.settings.right_sub }}</p>
+          <a href="{{ section.settings.right_link | default: '#curated-collection' }}" class="df-text-link">{{ section.settings.right_cta }} &rarr;</a>
+        </div>
+        <div class="df-editorial-media">
+          <img src="{{ 'product-ergonomic-pillow.jpg' | asset_url }}" alt="{{ section.settings.right_title | escape }}">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Split Editorial Banners",
+  "settings": [
+    { "type": "text", "id": "left_eyebrow", "label": "Left Eyebrow", "default": "Ergonomic Heated Relief" },
+    { "type": "text", "id": "left_title", "label": "Left Title", "default": "Targeted warmth for neck & shoulder tension" },
+    { "type": "text", "id": "left_sub", "label": "Left Subtitle", "default": "4D cordless kneading with soothing 42°C heat." },
+    { "type": "text", "id": "left_cta", "label": "Left Link Text", "default": "Shop Neck & Back" },
+    { "type": "url", "id": "left_link", "label": "Left Link URL" },
+    { "type": "text", "id": "right_eyebrow", "label": "Right Eyebrow", "default": "Evening Recovery" },
+    { "type": "text", "id": "right_title", "label": "Right Title", "default": "Deep cervical alignment & restorative sleep" },
+    { "type": "text", "id": "right_sub", "label": "Right Subtitle", "default": "Organic bamboo-knit contour memory foam." },
+    { "type": "text", "id": "right_cta", "label": "Right Link Text", "default": "Explore Sleep & Support" },
+    { "type": "url", "id": "right_link", "label": "Right Link URL" }
+  ],
+  "presets": [
+    {
+      "name": "Split Editorial Banners"
+    }
+  ]
+}
+{% endschema %}

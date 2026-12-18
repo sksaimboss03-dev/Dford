@@ -1,0 +1,116 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "DFORD Comfort & Recovery",
+    "theme_version": "2.0.0",
+    "theme_author": "DFORD Studio",
+    "theme_documentation_url": "https://dford.com/pages/faqs",
+    "theme_support_url": "mailto:concierge@dford.com"
+  },
+  {
+    "name": "Colors & Brand",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Forest Green Primary",
+        "default": "#0B3D2E"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Emerald Accent",
+        "default": "#145A32"
+      },
+      {
+        "type": "color",
+        "id": "color_hero_cream",
+        "label": "Hero Cream Canvas",
+        "default": "#F1EFE9"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Soft Sage Surface",
+        "default": "#FAFBF9"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Deep Charcoal Ink",
+        "default": "#14231C"
+      },
+      {
+        "type": "text",
+        "id": "coupon_code",
+        "label": "Storewide Coupon Code",
+        "default": "D4RD"
+      },
+      {
+        "type": "range",
+        "id": "coupon_percent",
+        "label": "Coupon Discount Percentage",
+        "min": 5,
+        "max": 50,
+        "step": 5,
+        "unit": "%",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free Shipping Threshold ($)",
+        "min": 20,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_x_link",
+        "label": "X (Twitter) URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      }
+    ]
+  },
+  {
+    "name": "Help & Policy PDFs",
+    "settings": [
+      {
+        "type": "url",
+        "id": "shipping_pdf_url",
+        "label": "Shipping Policy PDF URL (Content > Files)"
+      },
+      {
+        "type": "url",
+        "id": "returns_pdf_url",
+        "label": "Returns Policy PDF URL (Content > Files)"
+      },
+      {
+        "type": "url",
+        "id": "faq_pdf_url",
+        "label": "FAQ PDF URL (Content > Files)"
+      }
+    ]
+  }
+]

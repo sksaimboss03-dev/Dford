@@ -1,0 +1,62 @@
+<section id="our-story" class="df-story-section">
+  <div class="df-container df-story-grid">
+    <div>
+      <p class="df-eyebrow">{{ section.settings.story_eyebrow }}</p>
+      <h2 class="df-h2">{{ section.settings.story_heading }}</h2>
+      <p class="df-story-copy">{{ section.settings.story_text }}</p>
+
+      <div class="df-story-stats">
+        <div>
+          <p class="df-stat-num">15–35</p>
+          <p class="df-stat-label">Business days global delivery</p>
+        </div>
+        <div>
+          <p class="df-stat-num">7 Days</p>
+          <p class="df-stat-label">Damaged or wrong item claim window</p>
+        </div>
+        <div>
+          <p class="df-stat-num">4.9 / 5</p>
+          <p class="df-stat-label">Average verified satisfaction</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="df-journal-card">
+      <p class="df-eyebrow">{{ section.settings.journal_eyebrow }}</p>
+      <h3 class="df-h3">{{ section.settings.journal_heading }}</h3>
+      <p class="df-journal-sub">{{ section.settings.journal_sub }}</p>
+
+      {% form 'customer', class: 'df-newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {% if form.posted_successfully? %}
+          <p class="df-newsletter-ok">&#10003; Thank you for joining the DFORD Journal.</p>
+        {% else %}
+          <input type="email" name="contact[email]" required placeholder="Enter your email address..." aria-label="Email address">
+          <button type="submit" class="df-btn-solid">Subscribe &rarr;</button>
+        {% endif %}
+      {% endform %}
+
+      <div class="df-journal-social">
+        {% render 'social-bubbles', surface: 'light' %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Story, Newsletter & Social",
+  "settings": [
+    { "type": "text", "id": "story_eyebrow", "label": "Story Eyebrow", "default": "The DFORD Standard" },
+    { "type": "text", "id": "story_heading", "label": "Story Heading", "default": "Built for physical comfort. Tuned for quiet recovery." },
+    { "type": "textarea", "id": "story_text", "label": "Story Copy", "default": "Every comfort essential in the DFORD store—from brushless deep-tissue massage guns and heated shiatsu wraps to warm ocular compresses and bamboo-knit cervical pillows—is sourced from trusted AliExpress wellness suppliers for daily relief." },
+    { "type": "text", "id": "journal_eyebrow", "label": "Journal Eyebrow", "default": "The DFORD Journal" },
+    { "type": "text", "id": "journal_heading", "label": "Journal Heading", "default": "Receive private archive releases & seasonal dispatches." },
+    { "type": "text", "id": "journal_sub", "label": "Journal Subtext", "default": "Thoughtful updates twice a month—early access to limited runs and complimentary delivery invitations." }
+  ],
+  "presets": [
+    {
+      "name": "Story, Newsletter & Social"
+    }
+  ]
+}
+{% endschema %}

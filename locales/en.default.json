@@ -1,0 +1,27 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search massage guns, neck relief...",
+      "submit": "Search"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Order Now",
+      "sold_out": "Sold Out",
+      "reviews": "reviews"
+    }
+  },
+  "cart": {
+    "title": "Your Shopping Bag",
+    "empty": "Your bag is currently empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to Checkout",
+    "remove": "Remove"
+  }
+}

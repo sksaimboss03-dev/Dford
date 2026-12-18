@@ -1,0 +1,51 @@
+<section class="df-section">
+  <div class="df-container">
+    <h1 class="df-h2">{{ 'cart.title' | t }}</h1>
+    {% if cart.item_count == 0 %}
+      <div class="df-empty-box">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid">Explore Collection</a>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" class="df-cart-page-grid">
+        <div class="df-cart-page-items">
+          {% for item in cart.items %}
+            <div class="df-cart-page-row">
+              {% if item.image %}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}">
+              {% endif %}
+              <div class="df-cart-page-meta">
+                <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+                {% unless item.product.has_only_default_variant %}
+                  <p>{{ item.variant.title }}</p>
+                {% endunless %}
+                <p class="df-card-price">{{ item.final_line_price | money }}</p>
+              </div>
+              <div class="df-cart-page-qty">
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <a href="{{ item.url_to_remove }}" class="df-remove-link">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <aside class="df-cart-summary">
+          <h2>Order Summary</h2>
+          <div class="df-cart-subtotal-row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="df-coupon-note">Use code <strong>{{ settings.coupon_code | default: 'D4RD' }}</strong> at checkout for {{ settings.coupon_percent | default: 20 }}% off.</p>
+          <button type="submit" name="update" class="df-btn-outline" style="width:100%;margin-bottom:8px;">Update Bag</button>
+          <button type="submit" name="checkout" class="df-btn-solid" style="width:100%;">{{ 'cart.checkout' | t }}</button>
+        </aside>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": []
+}
+{% endschema %}

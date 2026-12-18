@@ -1,0 +1,167 @@
+{%- assign mode = section.settings.policy_type | default: 'shipping-delivery' -%}
+{%- if mode == 'shipping-delivery' -%}
+  {%- assign pdf_url = settings.shipping_pdf_url -%}
+  {%- assign pdf_cta = 'View Full Shipping & Delivery Policy (PDF)' -%}
+{%- elsif mode == 'returns-exchanges' -%}
+  {%- assign pdf_url = settings.returns_pdf_url -%}
+  {%- assign pdf_cta = 'View Full Returns & Exchanges Policy (PDF)' -%}
+{%- else -%}
+  {%- assign pdf_url = settings.faq_pdf_url -%}
+  {%- assign pdf_cta = 'View Full FAQ (PDF)' -%}
+{%- endif -%}
+
+<section class="df-policy-shell">
+  <div class="df-policy-container">
+    <div class="df-policy-top">
+      <a href="{{ routes.root_url }}" class="df-policy-back">&larr; Back to Storefront</a>
+      <nav class="df-policy-tabs" aria-label="Help policies">
+        <a href="/pages/shipping-delivery" class="{% if mode == 'shipping-delivery' %}is-active{% endif %}">Shipping &amp; Delivery</a>
+        <a href="/pages/returns-exchanges" class="{% if mode == 'returns-exchanges' %}is-active{% endif %}">Returns &amp; Exchanges</a>
+        <a href="/pages/faqs" class="{% if mode == 'faqs' %}is-active{% endif %}">FAQs</a>
+      </nav>
+    </div>
+
+    <div class="df-policy-note">
+      DFORD is a Dropshipping store. Products are supplied by AliExpress.
+    </div>
+
+    {% if mode == 'shipping-delivery' %}
+      <p class="df-policy-eyebrow">Here to Help · Global Logistics</p>
+      <h1 class="df-policy-h1">Shipping &amp; Delivery Policy</h1>
+      <p class="df-policy-intro">
+        DFORD is a dropshipping store powered directly by vetted AliExpress suppliers (usually shipping from China). Standard international delivery takes <strong>15–35 business days</strong>.
+      </p>
+      <div class="df-policy-ctas">
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
+      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD Shipping Policy PDF"></iframe>
+        </div>
+      {% endif %}
+      <div class="df-policy-cards">
+        <div class="df-policy-card">
+          <h2>Estimated Delivery Windows</h2>
+          <ul>
+            <li><strong>Standard Shipping:</strong> 15–35 business days worldwide.</li>
+            <li><strong>Priority Options:</strong> 10–20 business days where offered.</li>
+          </ul>
+        </div>
+        <div class="df-policy-card">
+          <h2>Order Tracking</h2>
+          <ul>
+            <li>Tracking updates appear within 3–7 days after supplier dispatch via 17TRACK or your local carrier.</li>
+          </ul>
+        </div>
+      </div>
+
+    {% elsif mode == 'returns-exchanges' %}
+      <p class="df-policy-eyebrow">Here to Help · Buyer Protection</p>
+      <h1 class="df-policy-h1">Returns &amp; Exchanges Policy</h1>
+      <p class="df-policy-intro">
+        Because DFORD operates international dropshipping directly from AliExpress suppliers, change-of-mind returns are limited. However, <strong>damaged, defective, wrong, or lost items are fully covered</strong> when reported within 7 days of delivery.
+      </p>
+      <div class="df-policy-ctas">
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
+      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD Returns Policy PDF"></iframe>
+        </div>
+      {% endif %}
+      <div class="df-policy-cards">
+        <div class="df-policy-card">
+          <h2>Eligible for Refund or Reshipment</h2>
+          <ul>
+            <li>&middot; Damaged, broken, or defective item upon arrival</li>
+            <li>&middot; Incorrect model received or package lost in transit</li>
+          </ul>
+        </div>
+        <div class="df-policy-card">
+          <h2>Not Eligible</h2>
+          <ul>
+            <li>&middot; Change of mind or buyer's remorse after delivery</li>
+            <li>&middot; Items used or damaged by customer</li>
+          </ul>
+        </div>
+      </div>
+
+    {% else %}
+      <p class="df-policy-eyebrow">Here to Help · Knowledge Base</p>
+      <h1 class="df-policy-h1">Frequently Asked Questions</h1>
+      <p class="df-policy-intro">
+        DFORD is a modern dropshipping brand powered by trusted AliExpress suppliers. Below are clear answers about our fulfillment model, delivery timelines, and buyer support.
+      </p>
+      <div class="df-policy-ctas">
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save FAQ as PDF</button>
+        {% endif %}
+      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD FAQ PDF"></iframe>
+        </div>
+      {% endif %}
+      <div class="df-faq-list">
+        <details open class="df-faq-item">
+          <summary>What is DFORD and how does dropshipping work?</summary>
+          <p>DFORD is an online dropshipping store powered by vetted AliExpress suppliers who ship items directly from their warehouse to your address.</p>
+        </details>
+        <details class="df-faq-item">
+          <summary>How long does shipping take and how do I track my order?</summary>
+          <p>Standard shipping takes 15–35 business days. Tracking numbers are emailed after dispatch and update within 3–7 days.</p>
+        </details>
+        <details class="df-faq-item">
+          <summary>Can I change, cancel, or return my order?</summary>
+          <p>Cancellations are possible within a few hours before dispatch. Damaged, defective, or wrong items are covered within 7 days of delivery.</p>
+        </details>
+        <details class="df-faq-item">
+          <summary>Are all products brand new?</summary>
+          <p>Yes, every product ships brand new in original supplier packaging.</p>
+        </details>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "DFORD Policy Page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "policy_type",
+      "label": "Policy Document Type",
+      "default": "shipping-delivery",
+      "options": [
+        { "value": "shipping-delivery", "label": "Shipping & Delivery Policy" },
+        { "value": "returns-exchanges", "label": "Returns & Exchanges Policy" },
+        { "value": "faqs", "label": "Frequently Asked Questions" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DFORD Policy Page"
+    }
+  ]
+}
+{% endschema %}

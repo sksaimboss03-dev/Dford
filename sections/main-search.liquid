@@ -1,0 +1,18 @@
+<section class="df-section">
+  <div class="df-container">
+    <h1 class="df-h2">Search Results{% if search.terms %} for "{{ search.terms | escape }}"{% endif %}</h1>
+    <div class="df-product-grid" style="margin-top:20px;">
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          {% render 'product-card', product: item, badge: 'RESULT' %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+<section class="df-section">
+  <div class="df-container">
+    <div class="df-section-head">
+      <div>
+        <p class="df-eyebrow">Shop By Relief Need</p>
+        <h2 class="df-h2">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ routes.all_products_collection_url }}" class="df-text-link">Browse All &rarr;</a>
+    </div>
+
+    <div class="df-medallions-grid">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          <a href="{{ block.settings.collection.url | default: '#curated-collection' }}" class="df-medallion" {{ block.shopify_attributes }}>
+            <div class="df-medallion-ring">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 320 }}" alt="{{ block.settings.title | escape }}">
+              {% elsif block.settings.fallback_asset != blank %}
+                <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.title | escape }}">
+              {% else %}
+                <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ block.settings.title | escape }}">
+              {% endif %}
+            </div>
+            <p class="df-medallion-title">{{ block.settings.title }}</p>
+            <p class="df-medallion-sub">{{ block.settings.subtitle }}</p>
+          </a>
+        {% endfor %}
+      {% else %}
+        <a href="#curated-collection" class="df-medallion" data-filter-category="massage-guns">
+          <div class="df-medallion-ring"><img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="Massage Guns"></div>
+          <p class="df-medallion-title">Massage Guns</p>
+          <p class="df-medallion-sub">Deep tissue percussion</p>
+        </a>
+        <a href="#curated-collection" class="df-medallion" data-filter-category="neck-back">
+          <div class="df-medallion-ring"><img src="{{ 'product-neck-massager.jpg' | asset_url }}" alt="Neck &amp; Back"></div>
+          <p class="df-medallion-title">Neck &amp; Back</p>
+          <p class="df-medallion-sub">Shiatsu &amp; heated relief</p>
+        </a>
+        <a href="#curated-collection" class="df-medallion" data-filter-category="eye-head">
+          <div class="df-medallion-ring"><img src="{{ 'product-eye-massager.jpg' | asset_url }}" alt="Eye &amp; Scalp"></div>
+          <p class="df-medallion-title">Eye &amp; Scalp</p>
+          <p class="df-medallion-sub">Temple &amp; ocular calm</p>
+        </a>
+        <a href="#curated-collection" class="df-medallion" data-filter-category="foot-leg">
+          <div class="df-medallion-ring"><img src="{{ 'product-foot-massager.jpg' | asset_url }}" alt="Foot &amp; Leg"></div>
+          <p class="df-medallion-title">Foot &amp; Leg</p>
+          <p class="df-medallion-sub">Compression &amp; reflexology</p>
+        </a>
+        <a href="#curated-collection" class="df-medallion" data-filter-category="sleep-pillows">
+          <div class="df-medallion-ring"><img src="{{ 'product-ergonomic-pillow.jpg' | asset_url }}" alt="Sleep &amp; Support"></div>
+          <p class="df-medallion-title">Sleep &amp; Support</p>
+          <p class="df-medallion-sub">Ergonomic rest essentials</p>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Category Medallions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Curated Comfort Categories"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Circle",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Massage Guns" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Deep tissue percussion" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Category Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Asset Filename Fallback", "default": "product-massage-gun.jpg" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Medallions"
+    }
+  ]
+}
+{% endschema %}

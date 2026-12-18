@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "trust": {
+      "type": "trust-strip",
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-medallions",
+      "settings": {}
+    },
+    "flash_deals": {
+      "type": "flash-deals",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "editorial": {
+      "type": "editorial-banners",
+      "settings": {}
+    },
+    "story": {
+      "type": "story-journal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "flash_deals",
+    "featured",
+    "editorial",
+    "story"
+  ]
+}

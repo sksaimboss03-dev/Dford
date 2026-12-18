@@ -1,0 +1,23 @@
+<section class="df-section">
+  <div class="df-container">
+    <div class="df-section-head">
+      <div>
+        <p class="df-eyebrow">DFORD Collection</p>
+        <h1 class="df-h2">{{ collection.title }}</h1>
+      </div>
+    </div>
+    <div class="df-product-grid">
+      {% for prod in collection.products %}
+        {% render 'product-card', product: prod, badge: 'DFORD' %}
+      {% else %}
+        <p>No products found in this collection.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}

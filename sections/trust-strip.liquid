@@ -1,0 +1,52 @@
+<section class="df-trust-strip">
+  <div class="df-trust-grid">
+    <div class="df-trust-item">
+      <div class="df-trust-icon">&#128666;</div>
+      <div>
+        <p class="df-trust-title">{{ section.settings.t1_title }}</p>
+        <p class="df-trust-sub">{{ section.settings.t1_sub }}</p>
+      </div>
+    </div>
+    <div class="df-trust-item">
+      <div class="df-trust-icon">&#10004;</div>
+      <div>
+        <p class="df-trust-title">{{ section.settings.t2_title }}</p>
+        <p class="df-trust-sub">{{ section.settings.t2_sub }}</p>
+      </div>
+    </div>
+    <div class="df-trust-item">
+      <div class="df-trust-icon">&#127807;</div>
+      <div>
+        <p class="df-trust-title">{{ section.settings.t3_title }}</p>
+        <p class="df-trust-sub">{{ section.settings.t3_sub }}</p>
+      </div>
+    </div>
+    <div class="df-trust-item">
+      <div class="df-trust-icon">&#8635;</div>
+      <div>
+        <p class="df-trust-title">{{ section.settings.t4_title }}</p>
+        <p class="df-trust-sub">{{ section.settings.t4_sub }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Trust Strip",
+  "settings": [
+    { "type": "text", "id": "t1_title", "label": "Item 1 Title", "default": "Complimentary Delivery" },
+    { "type": "text", "id": "t1_sub", "label": "Item 1 Subtitle", "default": "On orders over $100" },
+    { "type": "text", "id": "t2_title", "label": "Item 2 Title", "default": "Quality Guarantee" },
+    { "type": "text", "id": "t2_sub", "label": "Item 2 Subtitle", "default": "Carefully selected materials" },
+    { "type": "text", "id": "t3_title", "label": "Item 3 Title", "default": "Ergonomic Relief" },
+    { "type": "text", "id": "t3_sub", "label": "Item 3 Subtitle", "default": "Vetted AliExpress partners" },
+    { "type": "text", "id": "t4_title", "label": "Item 4 Title", "default": "7-Day Damage Cover" },
+    { "type": "text", "id": "t4_sub", "label": "Item 4 Subtitle", "default": "Protected global transit" }
+  ],
+  "presets": [
+    {
+      "name": "Trust Strip"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{%- assign coupon = settings.coupon_code | default: 'D4RD' -%}
+{%- assign discount_pct = settings.coupon_percent | default: 20 -%}
+{%- if product != blank -%}
+  {%- assign card_title = product.title -%}
+  {%- assign card_url = product.url -%}
+  {%- assign card_cat = product.type | default: 'COMFORT & RECOVERY' | upcase -%}
+  {%- assign card_price = product.price | money -%}
+  {%- assign card_compare = product.compare_at_price | money -%}
+  {%- assign card_has_compare = false -%}
+  {%- if product.compare_at_price > product.price -%}
+    {%- assign card_has_compare = true -%}
+  {%- endif -%}
+  {%- assign card_variant_id = product.selected_or_first_available_variant.id -%}
+  {%- assign card_badge = badge | default: 'LIMITED RUN' -%}
+  <article class="df-card" data-category="{{ card_cat | handleize }}">
+    <a href="{{ card_url }}" class="df-card-media">
+      <span class="df-card-badge">{{ card_badge }}</span>
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 640 }}" alt="{{ card_title | escape }}" loading="lazy">
+      {% else %}
+        <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ card_title | escape }}" loading="lazy">
+      {% endif %}
+    </a>
+    <p class="df-card-cat">{{ card_cat }}</p>
+    <h3 class="df-card-title"><a href="{{ card_url }}">{{ card_title }}</a></h3>
+    <div class="df-card-rating">
+      <span class="df-stars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="df-rating-text">4.9</span>
+    </div>
+    <div class="df-card-price-row">
+      <span class="df-card-price">{{ card_price }}</span>
+      {% if card_has_compare %}
+        <span class="df-card-compare">{{ card_compare }}</span>
+      {% endif %}
+    </div>
+    <div class="df-card-coupon">
+      Up to {{ discount_pct }}% off &middot; Code <strong>{{ coupon }}</strong>
+    </div>
+    <div class="df-card-actions">
+      <button type="button" class="df-btn-outline" data-add-to-cart="{{ card_variant_id }}" data-product-title="{{ card_title | escape }}">
+        Add to Cart
+      </button>
+      <a href="{{ card_url }}" class="df-btn-solid">
+        Order Now &#8599;
+      </a>
+    </div>
+  </article>
+{%- else -%}
+  <article class="df-card" data-category="{{ demo_cat_id | default: 'all' }}" data-collection-tags="{{ demo_tags | default: 'featured' }}">
+    <div class="df-card-media">
+      <span class="df-card-badge">{{ demo_badge | default: 'LIMITED RUN' }}</span>
+      {% if demo_svg == 'scalp' %}
+        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ demo_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><circle cx="120" cy="86" r="46" fill="#0B3D2E"/><circle cx="102" cy="116" r="10" fill="#8BC39E"/><circle cx="138" cy="116" r="10" fill="#8BC39E"/><rect x="92" y="138" width="56" height="10" rx="5" fill="#145A32"/></svg>
+      {% elsif demo_svg == 'lumbar' %}
+        <svg viewBox="0 0 240 180" width="100%" height="100%" aria-label="{{ demo_title | escape }}"><rect width="240" height="180" fill="#F5F3ED"/><rect x="34" y="64" width="172" height="52" rx="22" fill="#0B3D2E"/><rect x="86" y="72" width="68" height="36" rx="14" fill="#239B56"/><circle cx="120" cy="90" r="9" fill="#F1EFE9"/></svg>
+      {% else %}
+        <img src="{{ demo_img | asset_url }}" alt="{{ demo_title | escape }}" loading="lazy">
+      {% endif %}
+    </div>
+    <p class="df-card-cat">{{ demo_cat_label | default: 'COMFORT & RECOVERY' }}</p>
+    <h3 class="df-card-title">{{ demo_title }}</h3>
+    <div class="df-card-rating">
+      <span class="df-stars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="df-rating-text">{{ demo_rating | default: '4.9 (240)' }}</span>
+    </div>
+    <div class="df-card-price-row">
+      <span class="df-card-price">{{ demo_price }}</span>
+      <span class="df-card-compare">{{ demo_compare }}</span>
+    </div>
+    <div class="df-card-coupon">
+      Up to {{ discount_pct }}% off &middot; Code <strong>{{ coupon }}</strong>
+    </div>
+    <div class="df-card-actions">
+      <button type="button" class="df-btn-outline" data-demo-add="{{ demo_title | escape }}" data-demo-price="{{ demo_price }}">
+        Add to Cart
+      </button>
+      <a href="{{ routes.all_products_collection_url }}" class="df-btn-solid">
+        Order Now &#8599;
+      </a>
+    </div>
+  </article>
+{%- endif -%}

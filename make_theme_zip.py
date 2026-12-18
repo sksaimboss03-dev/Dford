@@ -42,15 +42,6 @@ ASSET_SOURCES = {
     "product-ergonomic-pillow.jpg": os.path.join(
         ROOT_DIR, "src", "assets", "images", "product_ergonomic_pillow_1797510381861.jpg"
     ),
-    "DFORD_Shipping_Delivery_Policy.pdf": os.path.join(
-        ROOT_DIR, "public", "assets", "aistudio", "DFORD_Shipping_Delivery_Policy__1__bc3d9e7c.pdf"
-    ),
-    "DFORD_Return_Exchange_Policy.pdf": os.path.join(
-        ROOT_DIR, "public", "assets", "aistudio", "DFORD_Return_Exchange_Policy__1__628c4153.pdf"
-    ),
-    "DFORD_FAQ.pdf": os.path.join(
-        ROOT_DIR, "public", "assets", "aistudio", "DFORD_FAQ__1__9248c355.pdf"
-    ),
 }
 
 
@@ -120,9 +111,13 @@ def build_theme_files() -> dict[str, str]:
                         "default": 20,
                     },
                     {
-                        "type": "number",
+                        "type": "range",
                         "id": "free_shipping_threshold",
                         "label": "Free Shipping Threshold ($)",
+                        "min": 20,
+                        "max": 250,
+                        "step": 5,
+                        "unit": "$",
                         "default": 100,
                     },
                 ],
@@ -149,6 +144,26 @@ def build_theme_files() -> dict[str, str]:
                         "type": "url",
                         "id": "social_instagram_link",
                         "label": "Instagram URL",
+                    },
+                ],
+            },
+            {
+                "name": "Help & Policy PDFs",
+                "settings": [
+                    {
+                        "type": "url",
+                        "id": "shipping_pdf_url",
+                        "label": "Shipping Policy PDF URL (Content > Files)",
+                    },
+                    {
+                        "type": "url",
+                        "id": "returns_pdf_url",
+                        "label": "Returns Policy PDF URL (Content > Files)",
+                    },
+                    {
+                        "type": "url",
+                        "id": "faq_pdf_url",
+                        "label": "FAQ PDF URL (Content > Files)",
                     },
                 ],
             },
@@ -1111,13 +1126,13 @@ def build_theme_files() -> dict[str, str]:
 
     files["sections/policy-page.liquid"] = """{%- assign mode = section.settings.policy_type | default: 'shipping-delivery' -%}
 {%- if mode == 'shipping-delivery' -%}
-  {%- assign pdf_file = 'DFORD_Shipping_Delivery_Policy.pdf' -%}
+  {%- assign pdf_url = settings.shipping_pdf_url -%}
   {%- assign pdf_cta = 'View Full Shipping & Delivery Policy (PDF)' -%}
 {%- elsif mode == 'returns-exchanges' -%}
-  {%- assign pdf_file = 'DFORD_Return_Exchange_Policy.pdf' -%}
+  {%- assign pdf_url = settings.returns_pdf_url -%}
   {%- assign pdf_cta = 'View Full Returns & Exchanges Policy (PDF)' -%}
 {%- else -%}
-  {%- assign pdf_file = 'DFORD_FAQ.pdf' -%}
+  {%- assign pdf_url = settings.faq_pdf_url -%}
   {%- assign pdf_cta = 'View Full FAQ (PDF)' -%}
 {%- endif -%}
 
@@ -1143,14 +1158,20 @@ def build_theme_files() -> dict[str, str]:
         DFORD is a dropshipping store powered directly by vetted AliExpress suppliers (usually shipping from China). Standard international delivery takes <strong>15–35 business days</strong>.
       </p>
       <div class="df-policy-ctas">
-        <a href="{{ pdf_file | asset_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
-          <span>{{ pdf_cta }}</span> &#8599;
-        </a>
-        <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
       </div>
-      <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
-        <iframe src="{{ pdf_file | asset_url }}" title="DFORD Shipping Policy PDF"></iframe>
-      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD Shipping Policy PDF"></iframe>
+        </div>
+      {% endif %}
       <div class="df-policy-cards">
         <div class="df-policy-card">
           <h2>Estimated Delivery Windows</h2>
@@ -1174,14 +1195,20 @@ def build_theme_files() -> dict[str, str]:
         Because DFORD operates international dropshipping directly from AliExpress suppliers, change-of-mind returns are limited. However, <strong>damaged, defective, wrong, or lost items are fully covered</strong> when reported within 7 days of delivery.
       </p>
       <div class="df-policy-ctas">
-        <a href="{{ pdf_file | asset_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
-          <span>{{ pdf_cta }}</span> &#8599;
-        </a>
-        <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save Policy as PDF</button>
+        {% endif %}
       </div>
-      <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
-        <iframe src="{{ pdf_file | asset_url }}" title="DFORD Returns Policy PDF"></iframe>
-      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD Returns Policy PDF"></iframe>
+        </div>
+      {% endif %}
       <div class="df-policy-cards">
         <div class="df-policy-card">
           <h2>Eligible for Refund or Reshipment</h2>
@@ -1206,14 +1233,20 @@ def build_theme_files() -> dict[str, str]:
         DFORD is a modern dropshipping brand powered by trusted AliExpress suppliers. Below are clear answers about our fulfillment model, delivery timelines, and buyer support.
       </p>
       <div class="df-policy-ctas">
-        <a href="{{ pdf_file | asset_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
-          <span>{{ pdf_cta }}</span> &#8599;
-        </a>
-        <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% if pdf_url != blank %}
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="df-policy-pdf-btn">
+            <span>{{ pdf_cta }}</span> &#8599;
+          </a>
+          <button type="button" class="df-policy-preview-btn" data-toggle-pdf>Preview PDF Inside Page</button>
+        {% else %}
+          <button type="button" class="df-policy-pdf-btn" onclick="window.print()">Print / Save FAQ as PDF</button>
+        {% endif %}
       </div>
-      <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
-        <iframe src="{{ pdf_file | asset_url }}" title="DFORD FAQ PDF"></iframe>
-      </div>
+      {% if pdf_url != blank %}
+        <div class="df-policy-iframe-wrap" id="df-inline-pdf" hidden>
+          <iframe src="{{ pdf_url }}" title="DFORD FAQ PDF"></iframe>
+        </div>
+      {% endif %}
       <div class="df-faq-list">
         <details open class="df-faq-item">
           <summary>What is DFORD and how does dropshipping work?</summary>
@@ -1579,8 +1612,68 @@ def build_theme_files() -> dict[str, str]:
         indent=2,
     )
 
+    files["sections/main-list-collections.liquid"] = """<section class="df-section">
+  <div class="df-container">
+    <h1 class="df-h2">Collections</h1>
+    <div class="df-product-grid" style="margin-top:20px;">
+      {% for col in collections %}
+        <article class="df-card">
+          <a href="{{ col.url }}" class="df-card-media">
+            {% if col.featured_image %}
+              <img src="{{ col.featured_image | image_url: width: 640 }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% else %}
+              <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% endif %}
+          </a>
+          <h2 class="df-card-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+          <div class="df-card-actions">
+            <a href="{{ col.url }}" class="df-btn-solid">Explore &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collections Directory",
+  "settings": []
+}
+{% endschema %}
+"""
+
+    files["sections/main-password.liquid"] = """<section class="df-section" style="text-align:center;">
+  <div class="df-container" style="max-width:520px;">
+    <p class="df-eyebrow">DFORD Private Access</p>
+    <h1 class="df-h2">{{ shop.name | default: 'DFORD' }}</h1>
+    <p class="df-pdp-desc">{{ shop.password_message | default: 'Our seasonal comfort & recovery storefront is opening shortly.' }}</p>
+    {% form 'storefront_password' %}
+      {{ form.errors | default_errors }}
+      <input type="password" name="password" placeholder="Enter store password" class="df-select" required>
+      <button type="submit" class="df-btn-solid" style="width:100%;">Enter Storefront</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Password Gate",
+  "settings": []
+}
+{% endschema %}
+"""
+
     files["templates/search.json"] = json.dumps(
         {"sections": {"main": {"type": "main-search", "settings": {}}}, "order": ["main"]},
+        indent=2,
+    )
+
+    files["templates/list-collections.json"] = json.dumps(
+        {"sections": {"main": {"type": "main-list-collections", "settings": {}}}, "order": ["main"]},
+        indent=2,
+    )
+
+    files["templates/password.json"] = json.dumps(
+        {"sections": {"main": {"type": "main-password", "settings": {}}}, "order": ["main"]},
         indent=2,
     )
 
@@ -2146,8 +2239,17 @@ def main() -> None:
             raise FileNotFoundError(f"Required asset missing: {src_path}")
         shutil.copy2(src_path, os.path.join(assets_dir, asset_name))
 
-    # Package at ZIP root (no extra parent folder)
     top_folders = ("layout", "config", "locales", "sections", "snippets", "templates", "assets")
+
+    # Sync valid Shopify OS 2.0 theme directories to workspace root so connecting THIS repo directly in Shopify works!
+    for folder in top_folders:
+        src_folder = os.path.join(BUILD_DIR, folder)
+        dest_folder = os.path.join(ROOT_DIR, folder)
+        if os.path.exists(dest_folder):
+            shutil.rmtree(dest_folder)
+        shutil.copytree(src_folder, dest_folder)
+
+    # Package at ZIP root (no extra parent folder)
     count = 0
     with zipfile.ZipFile(OUTPUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for folder in top_folders:
@@ -2166,6 +2268,7 @@ def main() -> None:
         entries = zf.namelist()
         for entry in entries:
             assert entry.split("/")[0] in top_folders, f"Unexpected root entry in ZIP: {entry}"
+            assert not entry.lower().endswith(".pdf"), f"Unsupported PDF inside Shopify theme ZIP: {entry}"
 
     os.makedirs(os.path.dirname(PUBLIC_ZIP), exist_ok=True)
     shutil.copy2(OUTPUT_ZIP, PUBLIC_ZIP)

@@ -1,0 +1,52 @@
+<section class="df-section">
+  <div class="df-container df-pdp-grid">
+    <div class="df-pdp-media">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 960 }}" alt="{{ product.title | escape }}">
+      {% else %}
+        <img src="{{ 'product-massage-gun.jpg' | asset_url }}" alt="{{ product.title | escape }}">
+      {% endif %}
+    </div>
+    <div class="df-pdp-info">
+      <p class="df-eyebrow">{{ product.type | default: 'COMFORT & RECOVERY' }}</p>
+      <h1 class="df-h2">{{ product.title }}</h1>
+      <div class="df-card-price-row">
+        <span class="df-card-price">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="df-card-compare">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+      <div class="df-card-coupon">
+        Save {{ settings.coupon_percent | default: 20 }}% off with Code <strong>{{ settings.coupon_code | default: 'D4RD' }}</strong>
+      </div>
+      <div class="df-pdp-desc">{{ product.description }}</div>
+
+      {% form 'product', product %}
+        {% unless product.has_only_default_variant %}
+          <label for="df-variant-select" class="df-label">Select Variant</label>
+          <select id="df-variant-select" name="id" class="df-select">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                {{ variant.title }} &ndash; {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {% endunless %}
+
+        <div class="df-pdp-actions">
+          <button type="submit" name="add" class="df-btn-solid">Add to Cart &mdash; {{ product.price | money }}</button>
+        </div>
+      {% endform %}
+
+      <p class="df-pdp-ship-note">Supplied by vetted AliExpress partner &middot; Standard global delivery: 15–35 business days.</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "policy_type": "faqs"
+      }
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}

@@ -1,0 +1,61 @@
+<section id="curated-collection" class="df-section">
+  <div class="df-container">
+    <div class="df-section-head df-head-wrap">
+      <div>
+        <p class="df-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="df-h2">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="df-tabs" role="tablist" aria-label="Filter collection">
+        <button type="button" class="df-tab is-active" data-tab-filter="all">Featured</button>
+        <button type="button" class="df-tab" data-tab-filter="best-sellers">Best Sellers</button>
+        <button type="button" class="df-tab" data-tab-filter="new-arrivals">New Arrivals</button>
+      </div>
+    </div>
+
+    <div class="df-coupon-bar">
+      <div>
+        <p class="df-coupon-bar-title">
+          Extra {{ settings.coupon_percent | default: 20 }}% Off with Coupon Code <strong>{{ settings.coupon_code | default: 'D4RD' }}</strong>
+        </p>
+        <p class="df-coupon-bar-sub">Apply your coupon code below to activate instant checkout savings.</p>
+      </div>
+      <form id="df-inline-coupon-form" class="df-coupon-form">
+        <input type="text" id="df-inline-coupon-input" placeholder="Enter coupon ({{ settings.coupon_code | default: 'D4RD' }})" aria-label="Enter coupon code">
+        <button type="submit" class="df-btn-solid">Apply Code</button>
+      </form>
+    </div>
+
+    <div id="df-curated-grid" class="df-product-grid">
+      {%- assign col = collections[section.settings.collection] -%}
+      {%- if col != blank and col.products.size > 0 -%}
+        {% for prod in col.products limit: section.settings.products_limit %}
+          {% render 'product-card', product: prod, badge: 'CURATED' %}
+        {% endfor %}
+      {%- else -%}
+        {% render 'product-card', demo_title: 'Deep Tissue Percussion Massage Gun', demo_cat_label: 'MASSAGE GUNS', demo_cat_id: 'massage-guns', demo_tags: 'featured best-sellers', demo_price: '$79.00', demo_compare: '$129.00', demo_rating: '4.9 (284)', demo_badge: 'LIMITED RUN', demo_img: 'product-massage-gun.jpg' %}
+        {% render 'product-card', demo_title: 'Shiatsu Heated Neck & Shoulder Massager', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'featured best-sellers', demo_price: '$64.00', demo_compare: '$98.00', demo_rating: '4.9 (312)', demo_badge: 'BEST SELLER', demo_img: 'product-neck-massager.jpg' %}
+        {% render 'product-card', demo_title: 'Warm Compress Eye & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured new-arrivals', demo_price: '$58.00', demo_compare: '$89.00', demo_rating: '4.8 (196)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-eye-massager.jpg' %}
+        {% render 'product-card', demo_title: 'Heated Air-Compression Foot & Calf Massager', demo_cat_label: 'FOOT & LEG', demo_cat_id: 'foot-leg', demo_tags: 'featured best-sellers', demo_price: '$94.00', demo_compare: '$145.00', demo_rating: '4.9 (174)', demo_badge: 'LIMITED RUN', demo_img: 'product-foot-massager.jpg' %}
+        {% render 'product-card', demo_title: 'Orthopedic Cervical Contour Pillow & Wrap', demo_cat_label: 'SLEEP & SUPPORT', demo_cat_id: 'sleep-pillows', demo_tags: 'featured new-arrivals', demo_price: '$69.00', demo_compare: '$104.00', demo_rating: '4.9 (228)', demo_badge: 'NEW ARRIVAL', demo_img: 'product-ergonomic-pillow.jpg' %}
+        {% render 'product-card', demo_title: 'Cordless 4-Head Scalp & Temple Massager', demo_cat_label: 'EYE & SCALP', demo_cat_id: 'eye-head', demo_tags: 'featured best-sellers new-arrivals', demo_price: '$42.00', demo_compare: '$62.00', demo_rating: '4.8 (163)', demo_badge: 'BEST SELLER', demo_svg: 'scalp' %}
+        {% render 'product-card', demo_title: 'Heated Graphene Lumbar & Back Relief Belt', demo_cat_label: 'NECK & BACK', demo_cat_id: 'neck-back', demo_tags: 'best-sellers new-arrivals', demo_price: '$54.00', demo_compare: '$79.00', demo_rating: '4.8 (141)', demo_badge: 'NEW ARRIVAL', demo_svg: 'lumbar' %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured Collection Grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Considered Essentials" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated Collection" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_limit", "label": "Max Products", "min": 4, "max": 16, "step": 2, "default": 8 }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection Grid"
+    }
+  ]
+}
+{% endschema %}

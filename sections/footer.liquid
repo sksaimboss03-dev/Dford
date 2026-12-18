@@ -1,0 +1,65 @@
+{%- assign is_policy = false -%}
+{%- if template.suffix == 'shipping-delivery' or template.suffix == 'returns-exchanges' or template.suffix == 'faqs' -%}
+  {%- assign is_policy = true -%}
+{%- endif -%}
+<footer class="df-footer{% if is_policy %} df-footer-policy{% endif %}">
+  <div class="df-footer-grid">
+    <div class="df-footer-brand">
+      <a href="{{ routes.root_url }}" class="df-logo-link df-logo-footer">
+        <span class="df-logo-badge"><img src="{{ 'dford-logo.png' | asset_url }}" alt="{{ shop.name }} Logo"></span>
+        <span class="df-logo-wordmark">{{ shop.name | default: 'DFORD' }}</span>
+      </a>
+      <p class="df-footer-desc">
+        DFORD is a dropshipping store powered by vetted AliExpress suppliers—bringing curated everyday essentials directly from supplier warehouses to your door.
+      </p>
+      <div class="df-footer-social">
+        {% render 'social-bubbles', surface: 'dark' %}
+      </div>
+    </div>
+
+    <div>
+      <p class="df-footer-col-title">Collections</p>
+      <ul class="df-footer-links">
+        <li><a href="{{ routes.all_products_collection_url }}">Massage Guns</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">Neck &amp; Back</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">Eye &amp; Scalp</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">Foot &amp; Leg</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">Sleep &amp; Support</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="df-footer-col-title">Here to Help</p>
+      <ul class="df-footer-links">
+        <li><a href="/pages/shipping-delivery">Shipping &amp; Delivery</a></li>
+        <li><a href="/pages/returns-exchanges">Returns &amp; Exchanges</a></li>
+        <li><a href="/pages/faqs">FAQs</a></li>
+        <li><a href="{{ routes.cart_url }}">My Shopping Bag</a></li>
+        <li><a href="mailto:concierge@dford.com">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="df-footer-col-title">Assurances</p>
+      <ul class="df-footer-links">
+        <li>Standard delivery: 15–35 business days</li>
+        <li>Protected against damaged or wrong items</li>
+        <li>Use code {{ settings.coupon_code | default: 'D4RD' }} for {{ settings.coupon_percent | default: 20 }}% off</li>
+        <li>concierge@dford.com</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="df-footer-bottom">
+    <div class="df-footer-bottom-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'DFORD Studio' }}. All rights reserved.</p>
+      <p>DFORD Dropshipping &middot; Supplied by AliExpress</p>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}
